@@ -69,11 +69,11 @@ import {
 const portfolioStore = usePortfolioStore()
 
 const pillars = [
-  { title: 'Full-Stack Dev', subtitle: 'Laravel & Vue.js', icon: Server },
+  { title: 'Full-Stack Web', subtitle: 'Laravel & Vue.js', icon: Server },
+  { title: 'Mobile Apps', subtitle: 'Android & iOS', icon: Smartphone },
   { title: 'RESTful APIs', subtitle: 'Sanctum & JSON', icon: Webhook },
   { title: 'Database Design', subtitle: 'PostgreSQL & MySQL', icon: Database },
-  { title: 'Responsive UI', subtitle: 'Tailwind CSS', icon: Smartphone },
-  { title: 'Component Arch', subtitle: 'Vue 3 & Pinia', icon: Layout },
-  { title: 'Continuous Growth', subtitle: 'Clean Code', icon: Flame },
+  { title: 'Modern UI/UX', subtitle: 'Tailwind & Vue 3', icon: Layout },
+  { title: 'Clean Code', subtitle: 'Scalable Systems', icon: Flame },
 ]
 </script>

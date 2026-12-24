@@ -40,16 +40,12 @@ class PublicPortfolioController extends Controller
 
         $categories = Category::orderBy('sort_order', 'asc')->get();
 
-        $featuredProjects = Project::published()
-            ->featured()
-            ->with(['category', 'technologies', 'images'])
-            ->orderBy('sort_order', 'asc')
-            ->get();
-
         $allProjects = Project::published()
             ->with(['category', 'technologies', 'images'])
             ->orderBy('sort_order', 'asc')
             ->get();
+
+        $featuredProjects = $allProjects->where('featured', true)->values();
 
         $libraryDashboards = LibraryDashboardImage::visible()
             ->orderBy('sort_order', 'asc')
@@ -66,10 +62,10 @@ class PublicPortfolioController extends Controller
         $education = Education::orderBy('sort_order', 'asc')->get();
 
         $stats = [
-            'total_projects' => Project::published()->count(),
+            'total_projects' => $allProjects->count(),
             'technologies_count' => Technology::count(),
-            'completed_projects' => Project::published()->count(),
-            'total_skills' => Skill::visible()->count(),
+            'completed_projects' => $allProjects->count(),
+            'total_skills' => $skills->count(),
         ];
 
         return response()->json([
@@ -82,7 +78,7 @@ class PublicPortfolioController extends Controller
             'services' => ServiceResource::collection($services),
             'education' => EducationResource::collection($education),
             'stats' => $stats,
-        ]);
+        ])->header('Cache-Control', 'public, max-age=30, stale-while-revalidate=300');
     }
 
     /**

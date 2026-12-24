@@ -2,6 +2,8 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import api from '@/services/api'
 
+const CACHE_KEY = 'eyob_portfolio_cache_v1'
+
 export const usePortfolioStore = defineStore('portfolio', () => {
   const settings = ref({})
   const categories = ref([])
@@ -13,7 +15,39 @@ export const usePortfolioStore = defineStore('portfolio', () => {
   const education = ref([])
   const stats = ref({})
   const loading = ref(false)
+  const isHydrated = ref(false)
   const error = ref(null)
+
+  function applyPayload(data) {
+    settings.value = data.settings || {}
+    categories.value = data.categories || []
+    featuredProjects.value = data.featured_projects || []
+    allProjects.value = data.projects || []
+    libraryDashboards.value = data.library_dashboards || []
+    skills.value = data.skills || []
+    services.value = data.services || []
+    education.value = data.education || []
+    stats.value = data.stats || {}
+  }
+
+  function hydrateFromCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY)
+      if (!raw) return false
+      const parsed = JSON.parse(raw)
+      if (parsed && parsed.data) {
+        applyPayload(parsed.data)
+        isHydrated.value = true
+        return true
+      }
+    } catch {
+      // Ignore corrupt cache entries
+    }
+    return false
+  }
+
+  // Hydrate synchronously on store initialization for instant first paint
+  hydrateFromCache()
 
   // Computed grouped skills
   const skillsByCategory = computed(() => {
@@ -35,11 +69,11 @@ export const usePortfolioStore = defineStore('portfolio', () => {
       return roles
     }
     return [
+      'Full-Stack Web Developer',
+      'Mobile App Developer',
       'Laravel Developer',
       'Vue.js Developer',
-      'Full-Stack Web Developer',
       'Backend Developer',
-      'Web Application Developer',
     ]
   })
 
@@ -49,15 +83,13 @@ export const usePortfolioStore = defineStore('portfolio', () => {
     try {
       const response = await api.get('/portfolio')
       const data = response.data
-      settings.value = data.settings || {}
-      categories.value = data.categories || []
-      featuredProjects.value = data.featured_projects || []
-      allProjects.value = data.projects || []
-      libraryDashboards.value = data.library_dashboards || []
-      skills.value = data.skills || []
-      services.value = data.services || []
-      education.value = data.education || []
-      stats.value = data.stats || {}
+      applyPayload(data)
+      isHydrated.value = true
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }))
+      } catch {
+        // Ignore storage quota errors
+      }
       return data
     } catch (err) {
       error.value = err.response?.data?.message || 'Failed to load portfolio content'
@@ -87,9 +119,11 @@ export const usePortfolioStore = defineStore('portfolio', () => {
     education,
     stats,
     loading,
+    isHydrated,
     error,
     skillsByCategory,
     heroRoles,
+    hydrateFromCache,
     fetchPortfolio,
     submitContact,
   }

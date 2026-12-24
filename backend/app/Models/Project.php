@@ -21,8 +21,12 @@ class Project extends Model
         'description',
         'cover_image',
         'category_id',
+        'project_type',
         'live_url',
         'github_url',
+        'play_store_url',
+        'app_store_url',
+        'download_url',
         'featured',
         'status',
         'sort_order',
@@ -49,6 +53,27 @@ class Project extends Model
     }
 
     protected function githubUrl(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => self::normalizeUrl($value)
+        );
+    }
+
+    protected function playStoreUrl(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => self::normalizeUrl($value)
+        );
+    }
+
+    protected function appStoreUrl(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => self::normalizeUrl($value)
+        );
+    }
+
+    protected function downloadUrl(): Attribute
     {
         return Attribute::make(
             set: fn ($value) => self::normalizeUrl($value)

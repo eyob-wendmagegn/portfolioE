@@ -102,7 +102,16 @@
                     </div>
                   </div>
                   <div>
-                    <p class="font-bold text-white light:text-slate-900 text-sm leading-tight">{{ project.title }}</p>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <p class="font-bold text-white light:text-slate-900 text-sm leading-tight">{{ project.title }}</p>
+                      <span
+                        v-if="project.project_type === 'mobile'"
+                        class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 inline-flex items-center gap-0.5"
+                      >
+                        <Smartphone class="w-2.5 h-2.5" />
+                        Mobile
+                      </span>
+                    </div>
                     <p class="text-[10px] text-slate-500 font-mono mt-0.5">/projects/{{ project.slug }}</p>
                   </div>
                 </div>
@@ -237,7 +246,24 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Project Type / Platform -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Project Type
+              </label>
+              <select 
+                v-model="form.project_type"
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none"
+              >
+                <option value="web">Web Application</option>
+                <option value="mobile">Mobile Application</option>
+                <option value="fullstack">Full-Stack System</option>
+                <option value="api">Backend / REST API</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
             <!-- Category -->
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
@@ -278,31 +304,80 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <!-- GitHub URL -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                GitHub Repository URL
-              </label>
-              <input 
-                v-model="form.github_url" 
-                type="url" 
-                placeholder="https://github.com/eyobnigata18/..."
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none"
-              />
+          <!-- Optional Project Links (Web & Mobile) -->
+          <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-400">
+                Optional Project Links (Visitors can click these)
+              </p>
+              <span class="text-[10px] text-slate-500">Leave any blank if not applicable</span>
             </div>
 
-            <!-- Live URL -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-                Live Demo URL
-              </label>
-              <input 
-                v-model="form.live_url" 
-                type="url" 
-                placeholder="https://my-app.vercel.app"
-                class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none"
-              />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Live Demo / Web URL -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                  Live Demo / Website URL
+                </label>
+                <input 
+                  v-model="form.live_url" 
+                  type="text" 
+                  placeholder="https://my-app.vercel.app"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <!-- GitHub URL -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                  GitHub / Source Code URL
+                </label>
+                <input 
+                  v-model="form.github_url" 
+                  type="text" 
+                  placeholder="https://github.com/eyobnigata18/..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <!-- Google Play Store URL -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1">
+                  Google Play Store URL (Mobile)
+                </label>
+                <input 
+                  v-model="form.play_store_url" 
+                  type="text" 
+                  placeholder="https://play.google.com/store/apps/details?id=..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <!-- Apple App Store URL -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-1">
+                  Apple App Store URL (Mobile)
+                </label>
+                <input 
+                  v-model="form.app_store_url" 
+                  type="text" 
+                  placeholder="https://apps.apple.com/app/..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+
+              <!-- APK / Direct Download / Extra Link -->
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+                  APK / Download / Extra Demo Link
+                </label>
+                <input 
+                  v-model="form.download_url" 
+                  type="text" 
+                  placeholder="https://drive.google.com/... or https://github.com/.../releases/app.apk"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-950 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-purple-500"
+                />
+              </div>
             </div>
           </div>
 
@@ -463,7 +538,7 @@
 import { ref, computed, onMounted } from 'vue'
 import api from '@/services/api'
 import { 
-  Plus, Search, FolderGit2, Star, Image, Edit3, Trash2, X, Loader2 
+  Plus, Search, FolderGit2, Star, Image, Edit3, Trash2, X, Loader2, Smartphone 
 } from 'lucide-vue-next'
 
 const projects = ref([])
@@ -486,10 +561,14 @@ const form = ref({
   short_description: '',
   description: '',
   category_id: null,
+  project_type: 'web',
   featured: false,
   status: 'published',
   github_url: '',
   live_url: '',
+  play_store_url: '',
+  app_store_url: '',
+  download_url: '',
   technology_ids: [],
   cover_image_url: null,
 })
@@ -539,10 +618,14 @@ function openCreateModal() {
     short_description: '',
     description: '',
     category_id: null,
+    project_type: 'web',
     featured: false,
     status: 'published',
     github_url: '',
     live_url: '',
+    play_store_url: '',
+    app_store_url: '',
+    download_url: '',
     technology_ids: [],
     cover_image_url: null,
   }
@@ -559,10 +642,14 @@ function openEditModal(project) {
     short_description: project.short_description || '',
     description: project.description || '',
     category_id: project.category_id,
+    project_type: project.project_type || 'web',
     featured: project.featured,
     status: project.status,
     github_url: project.github_url || '',
     live_url: project.live_url || '',
+    play_store_url: project.play_store_url || '',
+    app_store_url: project.app_store_url || '',
+    download_url: project.download_url || '',
     technology_ids: (project.technologies || []).map(t => t.id),
     cover_image_url: project.cover_image_url,
   }
@@ -584,10 +671,14 @@ async function saveProject() {
     formData.append('short_description', form.value.short_description)
     formData.append('description', form.value.description)
     if (form.value.category_id) formData.append('category_id', form.value.category_id)
+    formData.append('project_type', form.value.project_type || 'web')
     formData.append('featured', form.value.featured ? '1' : '0')
     formData.append('status', form.value.status)
-    if (form.value.github_url) formData.append('github_url', form.value.github_url)
-    if (form.value.live_url) formData.append('live_url', form.value.live_url)
+    formData.append('github_url', form.value.github_url || '')
+    formData.append('live_url', form.value.live_url || '')
+    formData.append('play_store_url', form.value.play_store_url || '')
+    formData.append('app_store_url', form.value.app_store_url || '')
+    formData.append('download_url', form.value.download_url || '')
 
     form.value.technology_ids.forEach((id, idx) => {
       formData.append(`technology_ids[${idx}]`, id)
@@ -608,7 +699,13 @@ async function saveProject() {
     showEditModal.value = false
     await loadData()
   } catch (err) {
-    alert(err.response?.data?.message || 'Failed saving project.')
+    const errors = err.response?.data?.errors
+    if (errors && typeof errors === 'object') {
+      const firstErr = Object.values(errors).flat()[0]
+      alert(firstErr || err.response?.data?.message || 'Failed saving project.')
+    } else {
+      alert(err.response?.data?.message || 'Failed saving project.')
+    }
   } finally {
     saving.value = false
   }

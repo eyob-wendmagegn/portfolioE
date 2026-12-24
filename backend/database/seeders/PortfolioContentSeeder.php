@@ -27,6 +27,7 @@ class PortfolioContentSeeder extends Seeder
             ['name' => 'Vue.js Applications', 'slug' => 'vue-js-applications', 'sort_order' => 3],
             ['name' => 'Backend & REST APIs', 'slug' => 'backend-rest-apis', 'sort_order' => 4],
             ['name' => 'Academic Projects', 'slug' => 'academic-projects', 'sort_order' => 5],
+            ['name' => 'Mobile Applications', 'slug' => 'mobile-applications', 'sort_order' => 6],
         ];
 
         $categoryMap = [];
@@ -38,7 +39,8 @@ class PortfolioContentSeeder extends Seeder
         $technologies = [
             'Laravel', 'Vue.js 3', 'PHP', 'JavaScript', 'Tailwind CSS',
             'PostgreSQL', 'MySQL', 'Node.js', 'Next.js', 'Vite',
-            'Axios', 'Git & GitHub', 'REST API', 'Sanctum', 'TypeScript'
+            'Axios', 'Git & GitHub', 'REST API', 'Sanctum', 'TypeScript',
+            'Flutter', 'Dart', 'React Native', 'Expo', 'Kotlin', 'Firebase', 'Android', 'iOS'
         ];
 
         $techMap = [];
@@ -428,6 +430,15 @@ class PortfolioContentSeeder extends Seeder
                 'action_text' => 'Request Support',
                 'action_url' => '#contact',
                 'sort_order' => 6,
+                'is_active' => true,
+            ],
+            [
+                'title' => 'Mobile Application Development',
+                'description' => 'Cross-platform Android and iOS mobile apps connected cleanly to Laravel REST APIs, authentication, and real-time backends.',
+                'icon' => 'Smartphone',
+                'action_text' => 'Build an App',
+                'action_url' => '#contact',
+                'sort_order' => 7,
                 'is_active' => true,
             ],
         ];

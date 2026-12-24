@@ -21,7 +21,14 @@
       <div v-else-if="project" class="space-y-8">
         <!-- Title & Category -->
         <div class="space-y-3">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span
+              v-if="project.project_type === 'mobile'"
+              class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 inline-flex items-center gap-1.5"
+            >
+              <Smartphone class="w-3.5 h-3.5" />
+              <span>Mobile App</span>
+            </span>
             <span v-if="project.category" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
               {{ project.category.name }}
             </span>
@@ -41,7 +48,14 @@
 
         <!-- Cover Image -->
         <div v-if="project.cover_image_url" class="rounded-3xl overflow-hidden border border-slate-800 light:border-slate-200 aspect-video bg-slate-950 shadow-2xl">
-          <img :src="project.cover_image_url" :alt="project.title" class="w-full h-full object-cover" />
+          <img
+            :src="project.cover_image_url"
+            :alt="project.title"
+            :class="[
+              'w-full h-full',
+              project.project_type === 'mobile' ? 'object-contain p-4' : 'object-cover object-center'
+            ]"
+          />
         </div>
 
         <!-- Tech Stack -->
@@ -80,6 +94,39 @@
           </a>
 
           <a 
+            v-if="project.play_store_url" 
+            :href="formatExternalUrl(project.play_store_url)" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all"
+          >
+            <Smartphone class="w-4 h-4" />
+            <span>Google Play Store</span>
+          </a>
+
+          <a 
+            v-if="project.app_store_url" 
+            :href="formatExternalUrl(project.app_store_url)" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all"
+          >
+            <Smartphone class="w-4 h-4" />
+            <span>Apple App Store</span>
+          </a>
+
+          <a 
+            v-if="project.download_url" 
+            :href="formatExternalUrl(project.download_url)" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-500/20 transition-all"
+          >
+            <Download class="w-4 h-4" />
+            <span>Download App / APK</span>
+          </a>
+
+          <a 
             v-if="project.github_url" 
             :href="formatExternalUrl(project.github_url)" 
             target="_blank" 
@@ -112,7 +159,7 @@ import api from '@/services/api'
 import { formatExternalUrl } from '@/utils/url'
 import Navbar from '@/components/Navbar.vue'
 import Footer from '@/components/Footer.vue'
-import { ArrowLeft, ExternalLink, Github } from 'lucide-vue-next'
+import { ArrowLeft, ExternalLink, Github, Smartphone, Download } from 'lucide-vue-next'
 
 const route = useRoute()
 const project = ref(null)

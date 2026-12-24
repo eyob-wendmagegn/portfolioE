@@ -9,7 +9,7 @@
           About Me
         </h2>
         <p class="text-sm sm:text-base text-slate-400 light:text-slate-600">
-          Dedicated junior full-stack developer committed to continuous learning, engineering best practices, and building clean web systems.
+          Dedicated full-stack web & mobile developer committed to continuous learning, engineering best practices, and building reliable software.
         </p>
       </div>
 
@@ -59,7 +59,7 @@
                 <div>
                   <p class="text-[11px] text-slate-400 font-medium">Primary Focus</p>
                   <p class="text-xs sm:text-sm font-semibold text-white light:text-slate-900">
-                    Laravel & Vue.js Full-Stack
+                    Web & Mobile Applications
                   </p>
                 </div>
               </div>

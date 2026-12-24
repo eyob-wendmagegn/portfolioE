@@ -22,7 +22,7 @@
         >
           <div>
             <div class="w-14 h-14 rounded-2xl bg-blue-500/10 light:bg-blue-50 border border-blue-500/20 flex items-center justify-center text-blue-400 light:text-blue-600 mb-6 group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white transition-all">
-              <Server class="w-7 h-7" />
+              <component :is="getServiceIcon(service.icon)" class="w-7 h-7" />
             </div>
 
             <h3 class="text-xl font-bold text-white light:text-slate-900 mb-3 group-hover:text-blue-400 transition-colors">
@@ -51,7 +51,12 @@
 <script setup>
 import { computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
-import { Briefcase, Server, ArrowRight } from 'lucide-vue-next'
+import { Briefcase, Server, Layout, Webhook, Database, Palette, Wrench, Smartphone, ArrowRight } from 'lucide-vue-next'
+
+const serviceIcons = { Server, Layout, Webhook, Database, Palette, Wrench, Smartphone, Briefcase }
+function getServiceIcon(name) {
+  return serviceIcons[name] || Server
+}
 
 const portfolioStore = usePortfolioStore()
 
@@ -98,7 +103,16 @@ const services = computed(() => {
           id: 6,
           title: 'Bug Fixing & Website Improvements',
           description: 'Auditing existing codebases, resolving performance bottlenecks, upgrading dependencies, and enhancing responsive styling.',
+          icon: 'Wrench',
           action_text: 'Request Support',
+          action_url: '#contact',
+        },
+        {
+          id: 7,
+          title: 'Mobile Application Development',
+          description: 'Cross-platform Android and iOS mobile apps connected cleanly to Laravel REST APIs, authentication, and real-time backends.',
+          icon: 'Smartphone',
+          action_text: 'Build an App',
           action_url: '#contact',
         },
       ]

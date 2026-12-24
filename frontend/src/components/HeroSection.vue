@@ -1,5 +1,5 @@
 <template>
-  <section id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+  <section id="home" class="relative pt-24 pb-12 md:pt-24 md:pb-16 overflow-hidden">
     <!-- Ambient Gradient Glows -->
     <div class="glow-blob-blue w-96 h-96 -top-20 -left-20 opacity-70"></div>
     <div class="glow-blob-purple w-96 h-96 top-1/3 -right-20 opacity-60"></div>
@@ -38,7 +38,7 @@
 
           <!-- Short Professional Introduction -->
           <p class="text-base sm:text-lg text-slate-400 light:text-slate-600 leading-relaxed max-w-2xl">
-            {{ portfolioStore.settings.hero_bio || "I'm a passionate developer who builds modern, reliable, and user-friendly web applications. I work with Laravel and Vue.js to create full-stack solutions, while also exploring technologies like Node.js and Next.js. I enjoy solving real-world problems, writing clean code, and turning ideas into useful digital experiences." }}
+            {{ portfolioStore.settings.hero_bio || "I'm a passionate developer who builds modern, reliable, and user-friendly web and mobile applications. I work with Laravel, Vue.js, and mobile frameworks to create full-stack solutions, while also exploring Node.js and Next.js. I enjoy solving real-world problems, writing clean code, and turning ideas into useful digital experiences." }}
           </p>
 
           <!-- Action Buttons & Socials -->
@@ -113,7 +113,10 @@
               <img 
                 v-if="profileAvatarUrl" 
                 :src="profileAvatarUrl" 
-                alt="Eyob Wendmamagegn — Full-Stack Developer" 
+                alt="Eyob Wendmamagegn — Full-Stack Web & Mobile Developer" 
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
               />
 

@@ -93,15 +93,31 @@
                 v-if="project.cover_image_url" 
                 :src="project.cover_image_url" 
                 :alt="project.title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                decoding="async"
+                :class="[
+                  'w-full h-full group-hover:scale-105 transition-transform duration-500',
+                  project.project_type === 'mobile' ? 'object-contain bg-slate-950 p-2' : 'object-cover object-center'
+                ]"
               />
               <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-tr from-slate-900 to-slate-950 p-6 text-center">
-                <Code class="w-12 h-12 text-slate-700 light:text-slate-400 group-hover:text-blue-400 transition-colors" />
+                <Smartphone v-if="project.project_type === 'mobile'" class="w-12 h-12 text-slate-700 light:text-slate-400 group-hover:text-emerald-400 transition-colors" />
+                <Code v-else class="w-12 h-12 text-slate-700 light:text-slate-400 group-hover:text-blue-400 transition-colors" />
               </div>
 
-              <!-- Category Badge -->
-              <div v-if="project.category" class="absolute top-4 left-4">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 light:bg-white/90 text-blue-400 light:text-blue-600 border border-white/10 backdrop-blur-md">
+              <!-- Category & Type Badges -->
+              <div class="absolute top-4 left-4 flex flex-wrap items-center gap-1.5">
+                <span 
+                  v-if="project.project_type === 'mobile'"
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950 shadow-md inline-flex items-center gap-1"
+                >
+                  <Smartphone class="w-3 h-3" />
+                  <span>Mobile App</span>
+                </span>
+                <span 
+                  v-if="project.category"
+                  class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 light:bg-white/90 text-blue-400 light:text-blue-600 border border-white/10 backdrop-blur-md"
+                >
                   {{ project.category.name }}
                 </span>
               </div>
@@ -157,7 +173,7 @@
           </div>
 
           <!-- Bottom Action Bar -->
-          <div class="p-6 pt-0 border-t border-slate-800/40 light:border-slate-200/40 flex items-center justify-between">
+          <div class="p-6 pt-3 border-t border-slate-800/40 light:border-slate-200/40 flex flex-wrap items-center justify-between gap-2">
             <button 
               @click="$emit('select-project', project)"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 light:text-blue-600 hover:text-blue-300 transition-colors"
@@ -166,9 +182,51 @@
               <ArrowRight class="w-3.5 h-3.5" />
             </button>
 
-            <span v-if="project.project_date" class="text-[11px] text-slate-500 font-mono">
-              {{ project.project_date }}
-            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <a
+                v-if="project.live_url"
+                :href="formatExternalUrl(project.live_url)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-blue-600/20 text-blue-300 border border-blue-500/30 hover:bg-blue-600 hover:text-white transition-colors"
+              >
+                <ExternalLink class="w-3 h-3" />
+                <span>Live</span>
+              </a>
+              <a
+                v-if="project.play_store_url"
+                :href="formatExternalUrl(project.play_store_url)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition-colors"
+              >
+                <Smartphone class="w-3 h-3" />
+                <span>Play Store</span>
+              </a>
+              <a
+                v-if="project.app_store_url"
+                :href="formatExternalUrl(project.app_store_url)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-700/60 text-slate-200 border border-slate-600 hover:bg-slate-600 transition-colors"
+              >
+                <Smartphone class="w-3 h-3" />
+                <span>App Store</span>
+              </a>
+              <a
+                v-if="project.download_url"
+                :href="formatExternalUrl(project.download_url)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-purple-600/20 text-purple-300 border border-purple-500/30 hover:bg-purple-600 hover:text-white transition-colors"
+              >
+                <Download class="w-3 h-3" />
+                <span>Download</span>
+              </a>
+              <span v-if="!project.live_url && !project.play_store_url && !project.app_store_url && !project.download_url && project.project_date" class="text-[11px] text-slate-500 font-mono">
+                {{ project.project_date }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -183,7 +241,7 @@ import { usePortfolioStore } from '@/stores/portfolio'
 import { formatExternalUrl } from '@/utils/url'
 import { 
   FolderGit2, Search, X, FolderSearch, Code, Github, 
-  ExternalLink, ArrowRight 
+  ExternalLink, ArrowRight, Smartphone, Download 
 } from 'lucide-vue-next'
 
 defineEmits(['select-project'])

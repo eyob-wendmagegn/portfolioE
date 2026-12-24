@@ -38,6 +38,8 @@
               v-if="card.image_url" 
               :src="card.image_url" 
               :alt="card.alt_text || card.title"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
             />
             
