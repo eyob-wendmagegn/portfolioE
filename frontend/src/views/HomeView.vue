@@ -17,6 +17,23 @@
       </div>
 
       <template v-else>
+        <!-- API Connection Error Banner -->
+        <div
+          v-if="portfolioStore.error"
+          class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-4 rounded-2xl bg-rose-950/95 border border-rose-500/40 text-rose-100 shadow-2xl backdrop-blur-md flex items-start justify-between gap-3"
+        >
+          <div class="text-xs leading-relaxed">
+            <p class="font-bold text-rose-300">Unable to load live portfolio data</p>
+            <p class="text-rose-200/80 mt-0.5">{{ portfolioStore.error }}</p>
+          </div>
+          <button
+            @click="retryLoad"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shrink-0 transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+
         <!-- Hero Section -->
         <HeroSection />
 
@@ -80,6 +97,14 @@ const hasLoadedOnce = ref(false)
 
 function openProjectModal(project) {
   selectedProject.value = project
+}
+
+async function retryLoad() {
+  try {
+    await portfolioStore.fetchPortfolio()
+  } catch (e) {
+    console.error('Failed reloading portfolio data', e)
+  }
 }
 
 onMounted(async () => {

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\SkillController as AdminSkillController;
 use App\Http\Controllers\Admin\TechnologyController as AdminTechnologyController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PublicPortfolioController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,6 +35,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/site-settings', [PublicPortfolioController::class, 'siteSettings']);
     Route::post('/contact', [PublicPortfolioController::class, 'contact'])->middleware('throttle:10,1');
     Route::get('/cv/download', [PublicPortfolioController::class, 'downloadCv']);
+    Route::get('/media/{id}', [MediaController::class, 'show'])->whereNumber('id');
 
     // -------------------------------------------------------------
     // Admin Authentication (Public with Throttle)

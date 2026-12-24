@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\LibraryDashboardResource;
 use App\Models\LibraryDashboardImage;
+use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class LibraryDashboardController extends Controller
 {
@@ -69,16 +69,19 @@ class LibraryDashboardController extends Controller
             $dashboard->is_visible = $request->boolean('is_visible');
         }
 
-        // Handle screenshot upload
+        // Handle screenshot upload into PostgreSQL media table
+        $oldRef = null;
         if ($request->hasFile('screenshot')) {
-            if ($dashboard->image_path && Storage::disk('public')->exists($dashboard->image_path)) {
-                Storage::disk('public')->delete($dashboard->image_path);
-            }
-            $path = $request->file('screenshot')->store('library-dashboards', 'public');
-            $dashboard->image_path = $path;
+            $oldRef = $dashboard->image_path;
+            $media = Media::storeUploadedFile($request->file('screenshot'), 'library-dashboards');
+            $dashboard->image_path = $media->relative_path;
         }
 
         $dashboard->save();
+
+        if ($oldRef) {
+            Media::deleteByReference($oldRef);
+        }
 
         return response()->json([
             'message' => "Dashboard '{$dashboard->title}' updated successfully.",
@@ -93,12 +96,10 @@ class LibraryDashboardController extends Controller
     {
         $dashboard = LibraryDashboardImage::findOrFail($id);
 
-        if ($dashboard->image_path && Storage::disk('public')->exists($dashboard->image_path)) {
-            Storage::disk('public')->delete($dashboard->image_path);
-        }
-
+        $oldRef = $dashboard->image_path;
         $dashboard->image_path = null;
         $dashboard->save();
+        Media::deleteByReference($oldRef);
 
         return response()->json([
             'message' => "Screenshot removed for {$dashboard->title}. Dashboard reverted to placeholder mode.",

@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 class Project extends Model
 {
@@ -70,15 +69,7 @@ class Project extends Model
     protected function coverImageUrl(): Attribute
     {
         return Attribute::make(
-            get: function () {
-                if (empty($this->cover_image)) {
-                    return null;
-                }
-                if (str_starts_with($this->cover_image, 'http://') || str_starts_with($this->cover_image, 'https://')) {
-                    return $this->cover_image;
-                }
-                return url(Storage::url($this->cover_image));
-            }
+            get: fn () => Media::resolveUrl($this->cover_image)
         );
     }
 

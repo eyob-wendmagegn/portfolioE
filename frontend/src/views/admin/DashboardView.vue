@@ -31,6 +31,20 @@
       </div>
     </div>
 
+    <!-- API Error Banner -->
+    <div
+      v-if="loadError"
+      class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <span>Failed to load dashboard data from backend API: {{ loadError }}</span>
+      <button
+        @click="loadDashboard"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shrink-0 self-start sm:self-auto"
+      >
+        Retry
+      </button>
+    </div>
+
     <!-- Live Statistics Metric Cards -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
       <!-- Total Projects -->
@@ -204,8 +218,10 @@ const authStore = useAuthStore()
 const stats = ref({})
 const recentMessages = ref([])
 const recentProjects = ref([])
+const loadError = ref('')
 
 async function loadDashboard() {
+  loadError.value = ''
   try {
     const res = await api.get('/admin/dashboard/stats')
     stats.value = res.data.stats || {}
@@ -213,6 +229,7 @@ async function loadDashboard() {
     recentProjects.value = res.data.recent_projects || []
   } catch (err) {
     console.error('Failed loading stats', err)
+    loadError.value = err.response?.data?.message || err.message || 'Server error'
   }
 }
 

@@ -13,6 +13,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Education;
 use App\Models\LibraryDashboardImage;
+use App\Models\Media;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\SiteSetting;
@@ -20,6 +21,7 @@ use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -218,11 +220,27 @@ class PublicPortfolioController extends Controller
     }
 
     /**
-     * Download CV / Resume file.
+     * Download CV / Resume file from PostgreSQL media table (or legacy public disk).
      */
-    public function downloadCv(): BinaryFileResponse|JsonResponse
+    public function downloadCv(): BinaryFileResponse|Response|JsonResponse
     {
         $cvPath = SiteSetting::getValue('cv_file_path');
+
+        $mediaId = Media::extractId($cvPath);
+        if ($mediaId !== null) {
+            $media = Media::find($mediaId);
+            if ($media) {
+                $binary = $media->getBinaryContent();
+                $extension = pathinfo($media->original_name ?: 'resume.pdf', PATHINFO_EXTENSION) ?: 'pdf';
+                $fileName = 'Eyob_Wendmamagegn_CV.' . $extension;
+
+                return response($binary, 200, [
+                    'Content-Type' => $media->mime_type ?: 'application/pdf',
+                    'Content-Length' => (string) strlen($binary),
+                    'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+                ]);
+            }
+        }
 
         if (!$cvPath || !Storage::disk('public')->exists($cvPath)) {
             return response()->json([

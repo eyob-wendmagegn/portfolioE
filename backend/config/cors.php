@@ -19,11 +19,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
+    'allowed_origins' => array_values(array_unique(array_filter([
         'http://localhost:5173',
         'http://127.0.0.1:5173',
-        env('FRONTEND_URL', 'http://localhost:5173'),
-    ],
+        'https://portfolio-e-sand.vercel.app',
+        env('FRONTEND_URL') ? rtrim(env('FRONTEND_URL'), '/') : null,
+    ]))),
 
     'allowed_origins_patterns' => [],
 

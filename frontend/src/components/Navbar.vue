@@ -139,6 +139,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/portfolio'
+import { API_BASE_URL } from '@/services/api'
 import { Download, Lock, Menu, X } from 'lucide-vue-next'
 
 const route = useRoute()
@@ -161,7 +162,7 @@ const navItems = [
 ]
 
 const cvUrl = computed(() => {
-  return portfolioStore.settings.cv_file_url || 'http://localhost:8000/api/v1/cv/download'
+  return portfolioStore.settings.cv_file_url || `${API_BASE_URL}/cv/download`
 })
 
 function scrollToSection(id) {

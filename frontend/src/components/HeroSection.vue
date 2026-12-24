@@ -143,6 +143,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
+import { API_BASE_URL } from '@/services/api'
 import { formatExternalUrl } from '@/utils/url'
 import { 
   ArrowDownRight, Download, Github, Linkedin, Mail, 
@@ -154,7 +155,7 @@ const portfolioStore = usePortfolioStore()
 const profileAvatarUrl = computed(() => portfolioStore.settings.hero_avatar_url)
 const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobnigata18'))
 const linkedinUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_linkedin || 'https://linkedin.com/in/eyob-w'))
-const cvUrl = computed(() => portfolioStore.settings.cv_file_url || 'http://localhost:8000/api/v1/cv/download')
+const cvUrl = computed(() => portfolioStore.settings.cv_file_url || `${API_BASE_URL}/cv/download`)
 
 function scrollToSection(id) {
   const el = document.getElementById(id)

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class SiteSetting extends Model
 {
@@ -57,24 +56,10 @@ class SiteSetting extends Model
             $map[$setting->key] = $val;
         }
 
-        // Add computed asset URLs
-        if (!empty($map['hero_avatar']) && !str_starts_with($map['hero_avatar'], 'http')) {
-            $map['hero_avatar_url'] = url(Storage::url($map['hero_avatar']));
-        } else {
-            $map['hero_avatar_url'] = $map['hero_avatar'] ?? null;
-        }
-
-        if (!empty($map['cv_file_path']) && !str_starts_with($map['cv_file_path'], 'http')) {
-            $map['cv_file_url'] = url(Storage::url($map['cv_file_path']));
-        } else {
-            $map['cv_file_url'] = $map['cv_file_path'] ?? null;
-        }
-
-        if (!empty($map['site_logo']) && !str_starts_with($map['site_logo'], 'http')) {
-            $map['site_logo_url'] = url(Storage::url($map['site_logo']));
-        } else {
-            $map['site_logo_url'] = $map['site_logo'] ?? null;
-        }
+        // Add computed asset URLs (supports media table paths, full URLs, and legacy storage paths)
+        $map['hero_avatar_url'] = Media::resolveUrl($map['hero_avatar'] ?? null);
+        $map['cv_file_url'] = Media::resolveUrl($map['cv_file_path'] ?? null);
+        $map['site_logo_url'] = Media::resolveUrl($map['site_logo'] ?? null);
 
         return $map;
     }

@@ -6,12 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
+use App\Models\Media;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProjectController extends Controller
@@ -66,10 +66,12 @@ class ProjectController extends Controller
             $data['slug'] = $slug;
         }
 
-        // Handle cover image upload
+        // Handle cover image upload into PostgreSQL media table
+        $uploadedMediaRef = null;
         if ($request->hasFile('cover_image')) {
-            $path = $request->file('cover_image')->store('projects', 'public');
-            $data['cover_image'] = $path;
+            $media = Media::storeUploadedFile($request->file('cover_image'), 'projects');
+            $uploadedMediaRef = $media->relative_path;
+            $data['cover_image'] = $uploadedMediaRef;
         }
 
         if (!isset($data['sort_order'])) {
@@ -97,9 +99,7 @@ class ProjectController extends Controller
             ], 201);
         } catch (\Throwable $e) {
             DB::rollBack();
-            if (isset($data['cover_image']) && Storage::disk('public')->exists($data['cover_image'])) {
-                Storage::disk('public')->delete($data['cover_image']);
-            }
+            Media::deleteByReference($uploadedMediaRef);
             throw $e;
         }
     }
@@ -136,16 +136,15 @@ class ProjectController extends Controller
         }
 
         // Handle cover image upload or removal
+        $oldCoverRef = null;
+        $newCoverRef = null;
         if ($request->hasFile('cover_image')) {
-            if ($project->cover_image && Storage::disk('public')->exists($project->cover_image)) {
-                Storage::disk('public')->delete($project->cover_image);
-            }
-            $path = $request->file('cover_image')->store('projects', 'public');
-            $data['cover_image'] = $path;
+            $oldCoverRef = $project->cover_image;
+            $media = Media::storeUploadedFile($request->file('cover_image'), 'projects');
+            $newCoverRef = $media->relative_path;
+            $data['cover_image'] = $newCoverRef;
         } elseif ($request->has('remove_cover_image') && $request->boolean('remove_cover_image')) {
-            if ($project->cover_image && Storage::disk('public')->exists($project->cover_image)) {
-                Storage::disk('public')->delete($project->cover_image);
-            }
+            $oldCoverRef = $project->cover_image;
             $data['cover_image'] = null;
         } else {
             unset($data['cover_image']);
@@ -164,6 +163,10 @@ class ProjectController extends Controller
 
             DB::commit();
 
+            if ($oldCoverRef) {
+                Media::deleteByReference($oldCoverRef);
+            }
+
             $project->load(['category', 'technologies', 'images']);
 
             return response()->json([
@@ -172,6 +175,7 @@ class ProjectController extends Controller
             ]);
         } catch (\Throwable $e) {
             DB::rollBack();
+            Media::deleteByReference($newCoverRef);
             throw $e;
         }
     }
@@ -183,22 +187,24 @@ class ProjectController extends Controller
     {
         $project = Project::with('images')->findOrFail($id);
 
+        $refsToDelete = [];
+        if ($project->cover_image) {
+            $refsToDelete[] = $project->cover_image;
+        }
+        foreach ($project->images as $img) {
+            if ($img->image_path) {
+                $refsToDelete[] = $img->image_path;
+            }
+        }
+
         DB::beginTransaction();
         try {
-            // Delete cover image
-            if ($project->cover_image && Storage::disk('public')->exists($project->cover_image)) {
-                Storage::disk('public')->delete($project->cover_image);
-            }
-
-            // Delete gallery images
-            foreach ($project->images as $img) {
-                if ($img->image_path && Storage::disk('public')->exists($img->image_path)) {
-                    Storage::disk('public')->delete($img->image_path);
-                }
-            }
-
             $project->delete();
             DB::commit();
+
+            foreach ($refsToDelete as $ref) {
+                Media::deleteByReference($ref);
+            }
 
             return response()->json([
                 'message' => 'Project and associated assets deleted successfully.'
@@ -222,11 +228,11 @@ class ProjectController extends Controller
             'alt_text' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $path = $request->file('image')->store('projects/gallery', 'public');
+        $media = Media::storeUploadedFile($request->file('image'), 'projects/gallery');
         $sortOrder = ($project->images()->max('sort_order') ?? 0) + 1;
 
         $projectImage = $project->images()->create([
-            'image_path' => $path,
+            'image_path' => $media->relative_path,
             'caption' => $request->caption,
             'alt_text' => $request->alt_text ?? $project->title . ' gallery screenshot',
             'sort_order' => $sortOrder,
@@ -251,12 +257,10 @@ class ProjectController extends Controller
     public function deleteImage($imageId): JsonResponse
     {
         $image = ProjectImage::findOrFail($imageId);
-
-        if ($image->image_path && Storage::disk('public')->exists($image->image_path)) {
-            Storage::disk('public')->delete($image->image_path);
-        }
+        $oldRef = $image->image_path;
 
         $image->delete();
+        Media::deleteByReference($oldRef);
 
         return response()->json([
             'message' => 'Gallery image deleted successfully.'
