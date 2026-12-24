@@ -33,24 +33,35 @@
           <div>
               <!-- Cover Image Container -->
             <div class="relative aspect-video bg-slate-900 light:bg-slate-100 overflow-hidden border-b border-slate-800/80 light:border-slate-200/80">
-              <img 
-                v-if="project.cover_image_url" 
-                :src="project.cover_image_url" 
-                :alt="project.title"
-                loading="lazy"
-                decoding="async"
-                :class="[
-                  'w-full h-full group-hover:scale-105 transition-transform duration-500',
-                  project.project_type === 'mobile' ? 'object-contain bg-slate-950 p-2' : 'object-cover object-center'
-                ]"
-              />
+              <template v-if="project.cover_image_url">
+                <!-- Blurred full-bleed backdrop for mobile apps so there are zero empty black bars -->
+                <img
+                  v-if="project.project_type === 'mobile'"
+                  :src="project.cover_image_url"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute inset-0 w-full h-full object-cover object-center scale-125 blur-xl opacity-85"
+                />
+                <img 
+                  :src="project.cover_image_url" 
+                  :alt="project.title"
+                  loading="lazy"
+                  decoding="async"
+                  :class="[
+                    'relative z-[1] w-full h-full group-hover:scale-105 transition-transform duration-500',
+                    project.project_type === 'mobile' ? 'object-contain' : 'object-cover object-center'
+                  ]"
+                />
+              </template>
               <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-tr from-slate-900 to-indigo-950/40 p-6 text-center">
                 <Smartphone v-if="project.project_type === 'mobile'" class="w-12 h-12 text-slate-600 light:text-slate-400 group-hover:text-emerald-400 transition-colors" />
                 <Terminal v-else class="w-12 h-12 text-slate-600 light:text-slate-400 group-hover:text-blue-400 transition-colors" />
               </div>
 
               <!-- Category & Type Badges -->
-              <div class="absolute top-4 left-4 flex flex-wrap items-center gap-1.5">
+              <div class="absolute top-4 left-4 z-[2] flex flex-wrap items-center gap-1.5">
                 <span 
                   v-if="project.project_type === 'mobile'"
                   class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950 shadow-md inline-flex items-center gap-1"
@@ -67,7 +78,7 @@
               </div>
 
               <!-- Quick Links Overlay -->
-              <div class="absolute top-4 right-4 flex items-center gap-2">
+              <div class="absolute top-4 right-4 z-[2] flex items-center gap-2">
                 <a 
                   v-if="project.github_url" 
                   :href="formatExternalUrl(project.github_url)" 

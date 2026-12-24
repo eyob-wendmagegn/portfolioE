@@ -16,7 +16,7 @@
           </a>
 
           <p class="text-xs sm:text-sm leading-relaxed max-w-sm">
-            {{ portfolioStore.settings.footer_bio || 'Junior full-stack web developer and Laravel & Vue.js specialist based in Ethiopia, crafting clean, scalable, and database-driven software applications.' }}
+            {{ portfolioStore.settings.footer_bio || 'Web developer specializing in Laravel, Flutter mobile app development, and creative graphic design.' }}
           </p>
 
           <!-- Socials -->
@@ -66,11 +66,9 @@
           <ul class="space-y-2 text-xs">
             <li><a href="#home" @click.prevent="scrollToSection('home')" class="hover:text-blue-400 transition-colors">Home</a></li>
             <li><a href="#featured" @click.prevent="scrollToSection('featured')" class="hover:text-blue-400 transition-colors">Featured Projects</a></li>
-            <li><a href="#lms-showcase" @click.prevent="scrollToSection('lms-showcase')" class="hover:text-blue-400 transition-colors">LMS Showcase</a></li>
             <li><a href="#work" @click.prevent="scrollToSection('work')" class="hover:text-blue-400 transition-colors">All Work</a></li>
             <li><a href="#skills" @click.prevent="scrollToSection('skills')" class="hover:text-blue-400 transition-colors">Skills & Stack</a></li>
             <li><a href="#about" @click.prevent="scrollToSection('about')" class="hover:text-blue-400 transition-colors">About Eyob</a></li>
-            <li><a href="#services" @click.prevent="scrollToSection('services')" class="hover:text-blue-400 transition-colors">Services</a></li>
             <li><a href="#contact" @click.prevent="scrollToSection('contact')" class="hover:text-blue-400 transition-colors">Contact</a></li>
           </ul>
         </div>
@@ -82,10 +80,10 @@
           </h4>
           <ul class="space-y-2 text-xs">
             <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Laravel (PHP)</li>
+            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Flutter (Mobile Apps)</li>
             <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Vue.js 3 & Vite</li>
-            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>PostgreSQL & MongoDB</li>
-            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>Tailwind CSS</li>
-            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>Laravel Sanctum</li>
+            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>PostgreSQL & MySQL</li>
+            <li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>Graphic Design & UI</li>
           </ul>
         </div>
 

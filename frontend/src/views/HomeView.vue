@@ -1,5 +1,5 @@
 <template>
-  <div class="relative bg-slate-950 light:bg-slate-50 min-h-screen text-slate-100 light:text-slate-900 selection:bg-blue-600/30">
+  <div class="relative bg-slate-950 light:bg-slate-50 min-h-screen overflow-x-clip text-slate-100 light:text-slate-900 selection:bg-blue-600/30">
     <!-- Subtle Grid Background Pattern -->
     <div class="fixed inset-0 bg-grid-pattern pointer-events-none opacity-40 z-0"></div>
 
@@ -33,31 +33,39 @@
       </div>
 
       <!-- Hero Section -->
-      <HeroSection />
+      <div class="animate-page-enter">
+        <HeroSection />
+      </div>
 
       <!-- Professional Summary / Pillars & Dynamic Stats -->
-      <StatsSection />
-
-      <!-- Library Management System - Main Flagship Showcase -->
-      <LibraryManagementShowcase />
+      <div class="animate-page-enter animate-delay-1">
+        <StatsSection />
+      </div>
 
       <!-- Featured Projects Showcase -->
-      <FeaturedProjects @select-project="openProjectModal" />
+      <div class="reveal-on-scroll">
+        <FeaturedProjects @select-project="openProjectModal" />
+      </div>
 
       <!-- Full Work / Projects Section with Category Filters & Search -->
-      <WorkProjectsSection @select-project="openProjectModal" />
+      <div class="reveal-on-scroll">
+        <WorkProjectsSection @select-project="openProjectModal" />
+      </div>
 
       <!-- Skills & Technologies -->
-      <SkillsSection />
+      <div class="reveal-on-scroll">
+        <SkillsSection />
+      </div>
 
       <!-- About Me Section -->
-      <AboutSection />
-
-      <!-- Services Section -->
-      <ServicesSection />
+      <div class="reveal-on-scroll">
+        <AboutSection />
+      </div>
 
       <!-- Contact Section -->
-      <ContactSection />
+      <div class="reveal-on-scroll">
+        <ContactSection />
+      </div>
     </main>
 
     <!-- Footer -->
@@ -72,24 +80,23 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
 
 import Navbar from '@/components/Navbar.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import StatsSection from '@/components/StatsSection.vue'
-import LibraryManagementShowcase from '@/components/LibraryManagementShowcase.vue'
 import FeaturedProjects from '@/components/FeaturedProjects.vue'
 import WorkProjectsSection from '@/components/WorkProjectsSection.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
-import ServicesSection from '@/components/ServicesSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import Footer from '@/components/Footer.vue'
 import ProjectModal from '@/components/ProjectModal.vue'
 
 const portfolioStore = usePortfolioStore()
 const selectedProject = ref(null)
+let revealObserver = null
 
 function openProjectModal(project) {
   selectedProject.value = project
@@ -103,11 +110,41 @@ async function retryLoad() {
   }
 }
 
+function setupScrollReveal() {
+  const targets = document.querySelectorAll('.reveal-on-scroll')
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'))
+    return
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          revealObserver?.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  )
+
+  targets.forEach((el) => revealObserver.observe(el))
+}
+
 onMounted(async () => {
+  setupScrollReveal()
   try {
     await portfolioStore.fetchPortfolio()
   } catch (e) {
     console.error('Failed loading portfolio data', e)
+  }
+})
+
+onUnmounted(() => {
+  if (revealObserver) {
+    revealObserver.disconnect()
+    revealObserver = null
   }
 })
 </script>

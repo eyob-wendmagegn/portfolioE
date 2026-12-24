@@ -38,7 +38,7 @@
 
           <!-- Short Professional Introduction -->
           <p class="text-base sm:text-lg text-slate-400 light:text-slate-600 leading-relaxed max-w-2xl">
-            {{ portfolioStore.settings.hero_bio || "I'm a passionate developer who builds modern, reliable, and user-friendly web and mobile applications. I work with Laravel, Vue.js, and mobile frameworks to create full-stack solutions, while also exploring Node.js and Next.js. I enjoy solving real-world problems, writing clean code, and turning ideas into useful digital experiences." }}
+            {{ portfolioStore.settings.hero_bio || "I'm a web and mobile developer specializing in Laravel, building fast and reliable web applications, cross-platform Flutter mobile apps, and clean graphic designs. I enjoy solving real-world problems, writing maintainable code, and turning ideas into polished digital experiences." }}
           </p>
 
           <!-- Action Buttons & Socials -->
@@ -180,10 +180,10 @@ const roles = computed(() => {
     ? portfolioStore.heroRoles
     : [
         'Laravel Developer',
-        'Vue.js Developer',
         'Full-Stack Web Developer',
-        'Backend Developer',
-        'Web Application Developer',
+        'Flutter Mobile App Developer',
+        'Vue.js Developer',
+        'Graphic Designer',
       ]
 })
 

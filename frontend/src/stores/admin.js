@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import api from '@/services/api'
 
 const ADMIN_CACHE_KEY = 'eyob_admin_cache_v1'
-const PUBLIC_CACHE_KEY = 'eyob_portfolio_cache_v1'
+const PUBLIC_CACHE_KEY = 'eyob_portfolio_cache_v2'
 
 export const useAdminStore = defineStore('admin', () => {
   const stats = ref({})

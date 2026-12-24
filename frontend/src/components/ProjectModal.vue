@@ -47,14 +47,21 @@
         <!-- Cover Image -->
         <div 
           v-if="project.cover_image_url" 
-          class="aspect-video w-full rounded-2xl overflow-hidden border border-slate-800 light:border-slate-200 bg-slate-950"
+          class="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-800 light:border-slate-200 bg-slate-950"
         >
+          <img
+            v-if="project.project_type === 'mobile'"
+            :src="project.cover_image_url"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover object-center scale-125 blur-xl opacity-80"
+          />
           <img 
             :src="project.cover_image_url" 
             :alt="project.title" 
             :class="[
-              'w-full h-full',
-              project.project_type === 'mobile' ? 'object-contain p-3' : 'object-cover object-center'
+              'relative z-[1] w-full h-full',
+              project.project_type === 'mobile' ? 'object-contain' : 'object-cover object-center'
             ]"
           />
         </div>

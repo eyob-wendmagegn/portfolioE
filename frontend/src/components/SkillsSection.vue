@@ -9,7 +9,7 @@
           Skills & Technologies
         </h2>
         <p class="text-sm sm:text-base text-slate-400 light:text-slate-600">
-          Core toolsets and frameworks I leverage to design, construct, and scale modern web applications.
+          Core toolsets and frameworks I leverage to build Laravel web platforms, Flutter mobile apps, and clean designs.
         </p>
       </div>
 

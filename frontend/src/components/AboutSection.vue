@@ -9,7 +9,7 @@
           About Me
         </h2>
         <p class="text-sm sm:text-base text-slate-400 light:text-slate-600">
-          Dedicated full-stack web & mobile developer committed to continuous learning, engineering best practices, and building reliable software.
+          Web developer specializing in Laravel, cross-platform Flutter mobile apps, and creative graphic design.
         </p>
       </div>
 
@@ -59,7 +59,7 @@
                 <div>
                   <p class="text-[11px] text-slate-400 font-medium">Primary Focus</p>
                   <p class="text-xs sm:text-sm font-semibold text-white light:text-slate-900">
-                    Web & Mobile Applications
+                    Laravel Web, Flutter Mobile & Graphic Design
                   </p>
                 </div>
               </div>
@@ -123,7 +123,7 @@
               <span>Career Philosophy</span>
             </h4>
             <p class="text-xs sm:text-sm text-slate-300 light:text-slate-600 leading-relaxed">
-              I believe in writing clean, readable code and approaching software problems methodically. Whether designing a relational database schema or crafting a responsive interface in Vue.js, my focus remains on building software that is reliable, accessible, and practical.
+              I focus on writing clean, maintainable code and pairing strong backend architecture with sharp visual design. Whether engineering a database-driven Laravel web platform, building a smooth Flutter mobile app, or designing clear graphics and interfaces, my goal is to deliver software that feels reliable, modern, and effortless to use.
             </p>
           </div>
         </div>
@@ -145,6 +145,6 @@ const portfolioStore = usePortfolioStore()
 
 const aboutBio = computed(() => {
   return portfolioStore.settings.about_bio || 
-    "My name is Eyob Wendmamagegn. I am a junior developer and a graduate of Woldia University. During my studies and project work, I developed an interest in building modern web applications and solving practical problems through software.\n\nI work with technologies including Laravel, PHP, Vue.js, JavaScript, Node.js, and Next.js. I enjoy creating responsive interfaces, developing backend functionality, designing database-driven applications, and connecting frontend experiences with reliable APIs.\n\nMy goal is to continue growing as a developer, strengthen my full-stack engineering skills, and contribute to meaningful projects that make people's work easier."
+    "My name is Eyob Wendmamagegn. I am a software developer and Woldia University graduate based in Ethiopia, focused on building practical, modern digital products that solve real-world problems.\n\nI specialize in web development with a strong focus on Laravel and Vue.js — designing scalable backends, clean RESTful APIs, and responsive user interfaces. Alongside web engineering, I build cross-platform mobile applications with Flutter for Android and iOS, and I also work on graphic design to bring strong visual identity and polished presentation to every project.\n\nMy goal is to keep growing as a full-stack engineer and designer, combining reliable Laravel systems, smooth Flutter mobile experiences, and clean visuals into software that makes people's work easier."
 })
 </script>

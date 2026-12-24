@@ -3,8 +3,8 @@
     :class="[
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
       isScrolled 
-        ? 'glass-nav border-b border-slate-800/80 light:border-slate-200/80 py-2.5 shadow-lg shadow-black/5' 
-        : 'bg-transparent py-3.5'
+        ? 'glass-nav border-b border-slate-800 light:border-slate-200 py-2.5 shadow-xl shadow-black/40' 
+        : 'bg-[#080d1a]/95 border-b border-slate-800/40 py-3.5'
     ]"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,11 +153,9 @@ const activeSection = ref('home')
 const navItems = [
   { name: 'Home', href: '#home', id: 'home' },
   { name: 'Featured', href: '#featured', id: 'featured' },
-  { name: 'LMS Showcase', href: '#lms-showcase', id: 'lms-showcase' },
   { name: 'Work', href: '#work', id: 'work' },
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'About', href: '#about', id: 'about' },
-  { name: 'Services', href: '#services', id: 'services' },
   { name: 'Contact', href: '#contact', id: 'contact' },
 ]
 

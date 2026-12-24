@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import api from '@/services/api'
 
-const CACHE_KEY = 'eyob_portfolio_cache_v1'
+const CACHE_KEY = 'eyob_portfolio_cache_v2'
 
 export const usePortfolioStore = defineStore('portfolio', () => {
   const settings = ref({})
@@ -69,11 +69,11 @@ export const usePortfolioStore = defineStore('portfolio', () => {
       return roles
     }
     return [
-      'Full-Stack Web Developer',
-      'Mobile App Developer',
       'Laravel Developer',
+      'Full-Stack Web Developer',
+      'Flutter Mobile App Developer',
       'Vue.js Developer',
-      'Backend Developer',
+      'Graphic Designer',
     ]
   })
 

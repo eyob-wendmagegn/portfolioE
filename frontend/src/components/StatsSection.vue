@@ -63,17 +63,17 @@
 <script setup>
 import { usePortfolioStore } from '@/stores/portfolio'
 import { 
-  Server, Layout, Webhook, Database, Smartphone, Flame 
+  Server, Palette, Webhook, Database, Smartphone, Layout 
 } from 'lucide-vue-next'
 
 const portfolioStore = usePortfolioStore()
 
 const pillars = [
-  { title: 'Full-Stack Web', subtitle: 'Laravel & Vue.js', icon: Server },
-  { title: 'Mobile Apps', subtitle: 'Android & iOS', icon: Smartphone },
+  { title: 'Laravel Focus', subtitle: 'Web & Backend', icon: Server },
+  { title: 'Flutter Apps', subtitle: 'Android & iOS', icon: Smartphone },
+  { title: 'Full-Stack Web', subtitle: 'Vue.js & Tailwind', icon: Layout },
   { title: 'RESTful APIs', subtitle: 'Sanctum & JSON', icon: Webhook },
   { title: 'Database Design', subtitle: 'PostgreSQL & MySQL', icon: Database },
-  { title: 'Modern UI/UX', subtitle: 'Tailwind & Vue 3', icon: Layout },
-  { title: 'Clean Code', subtitle: 'Scalable Systems', icon: Flame },
+  { title: 'Graphic Design', subtitle: 'UI & Brand Visuals', icon: Palette },
 ]
 </script>
