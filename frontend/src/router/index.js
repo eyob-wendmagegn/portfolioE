@@ -10,9 +10,7 @@ import AdminLoginView from '@/views/admin/LoginView.vue'
 import AdminLayout from '@/views/admin/AdminLayout.vue'
 import AdminDashboardView from '@/views/admin/DashboardView.vue'
 import AdminProjectsView from '@/views/admin/ProjectsView.vue'
-import AdminLibraryDashboardsView from '@/views/admin/LibraryDashboardsView.vue'
 import AdminSkillsView from '@/views/admin/SkillsView.vue'
-import AdminServicesView from '@/views/admin/ServicesView.vue'
 import AdminEducationView from '@/views/admin/EducationView.vue'
 import AdminMessagesView from '@/views/admin/MessagesView.vue'
 import AdminContentView from '@/views/admin/ContentView.vue'
@@ -64,22 +62,10 @@ const routes = [
         meta: { title: 'Manage Projects — Eyob.dev' },
       },
       {
-        path: 'library-dashboards',
-        name: 'admin-library-dashboards',
-        component: AdminLibraryDashboardsView,
-        meta: { title: 'Library Dashboard Screenshots — Eyob.dev' },
-      },
-      {
         path: 'skills',
         name: 'admin-skills',
         component: AdminSkillsView,
         meta: { title: 'Manage Skills — Eyob.dev' },
-      },
-      {
-        path: 'services',
-        name: 'admin-services',
-        component: AdminServicesView,
-        meta: { title: 'Manage Services — Eyob.dev' },
       },
       {
         path: 'education',

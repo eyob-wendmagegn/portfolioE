@@ -162,7 +162,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useAdminStore } from '@/stores/admin'
 import { 
-  LayoutDashboard, FolderGit2, BookOpen, Cpu, Briefcase, 
+  LayoutDashboard, FolderGit2, Cpu, 
   GraduationCap, Mail, FileEdit, Settings, User, LogOut, 
   Menu, X, ExternalLink 
 } from 'lucide-vue-next'
@@ -177,9 +177,7 @@ const unreadCount = computed(() => adminStore.unreadMessages)
 const navLinks = [
   { name: 'admin-dashboard', to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { name: 'admin-projects', to: '/admin/projects', label: 'Projects', icon: FolderGit2 },
-  { name: 'admin-library-dashboards', to: '/admin/library-dashboards', label: 'LMS Dashboards', icon: BookOpen },
   { name: 'admin-skills', to: '/admin/skills', label: 'Skills & Stack', icon: Cpu },
-  { name: 'admin-services', to: '/admin/services', label: 'Services', icon: Briefcase },
   { name: 'admin-education', to: '/admin/education', label: 'Education', icon: GraduationCap },
   { name: 'admin-messages', to: '/admin/messages', label: 'Messages', icon: Mail, badge: true },
   { name: 'admin-content', to: '/admin/content', label: 'Portfolio Content', icon: FileEdit },

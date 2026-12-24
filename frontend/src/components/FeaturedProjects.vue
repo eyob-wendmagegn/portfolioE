@@ -78,20 +78,8 @@
               </div>
 
               <!-- Quick Links Overlay -->
-              <div class="absolute top-4 right-4 z-[2] flex items-center gap-2">
+              <div v-if="project.live_url" class="absolute top-4 right-4 z-[2] flex items-center gap-2">
                 <a 
-                  v-if="project.github_url" 
-                  :href="formatExternalUrl(project.github_url)" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="p-2 rounded-full bg-slate-950/80 light:bg-white/90 text-slate-300 light:text-slate-700 hover:text-white light:hover:text-black border border-white/10 hover:border-blue-500 transition-colors"
-                  title="Source Code"
-                  aria-label="View Source Code"
-                >
-                  <Github class="w-4 h-4" />
-                </a>
-                <a 
-                  v-if="project.live_url" 
                   :href="formatExternalUrl(project.live_url)" 
                   target="_blank" 
                   rel="noopener noreferrer"
@@ -195,7 +183,7 @@ import { computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
 import { formatExternalUrl } from '@/utils/url'
 import { 
-  Star, ChevronRight, Terminal, Github, ExternalLink, ArrowRight, Smartphone, Download 
+  Star, ChevronRight, Terminal, ExternalLink, ArrowRight, Smartphone, Download 
 } from 'lucide-vue-next'
 
 defineEmits(['select-project'])

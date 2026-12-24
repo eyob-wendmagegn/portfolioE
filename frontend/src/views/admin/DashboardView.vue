@@ -20,14 +20,6 @@
           <Plus class="w-3.5 h-3.5" />
           <span>New Project</span>
         </router-link>
-
-        <router-link 
-          to="/admin/library-dashboards"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 light:bg-white hover:bg-slate-700 text-slate-200 light:text-slate-800 border border-slate-700 light:border-slate-300 transition-all"
-        >
-          <BookOpen class="w-3.5 h-3.5 text-indigo-400" />
-          <span>LMS Screenshots</span>
-        </router-link>
       </div>
     </div>
 
@@ -46,7 +38,7 @@
     </div>
 
     <!-- Live Statistics Metric Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <!-- Total Projects -->
       <div class="p-5 rounded-2xl glass-panel border border-slate-800 light:border-slate-200">
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Projects</p>
@@ -81,24 +73,6 @@
           {{ stats.unread_messages || 0 }}
         </p>
         <p class="text-[10px] text-rose-400/80 mt-1">Needs attention</p>
-      </div>
-
-      <!-- LMS Screenshots -->
-      <div class="p-5 rounded-2xl glass-panel border border-slate-800 light:border-slate-200">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">LMS Uploaded</p>
-        <p class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">
-          {{ stats.uploaded_dashboards || 0 }} / 4
-        </p>
-        <p class="text-[10px] text-emerald-400/80 mt-1">Dashboards</p>
-      </div>
-
-      <!-- Active Services -->
-      <div class="p-5 rounded-2xl glass-panel border border-slate-800 light:border-slate-200">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Services</p>
-        <p class="text-2xl sm:text-3xl font-black text-cyan-400 mt-1">
-          {{ stats.total_services || 0 }}
-        </p>
-        <p class="text-[10px] text-slate-500 mt-1">Active offerings</p>
       </div>
     </div>
 
@@ -210,7 +184,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useAdminStore } from '@/stores/admin'
 import { 
-  Plus, BookOpen, Mail, FolderGit2, ArrowRight 
+  Plus, Mail, FolderGit2, ArrowRight 
 } from 'lucide-vue-next'
 
 const authStore = useAuthStore()
