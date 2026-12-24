@@ -41,6 +41,8 @@ Route::prefix('v1')->group(function () {
     // Admin Authentication (Public with Throttle)
     // -------------------------------------------------------------
     Route::post('/admin/login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1');
+    Route::post('/admin/forgot-password', [AdminAuthController::class, 'sendPasswordResetOtp'])->middleware('throttle:5,1');
+    Route::post('/admin/reset-password', [AdminAuthController::class, 'resetPasswordWithOtp'])->middleware('throttle:10,1');
 
     // -------------------------------------------------------------
     // Protected Admin Routes (Sanctum + Admin Middleware)
