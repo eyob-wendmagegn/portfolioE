@@ -1,12 +1,12 @@
 <template>
-  <section id="contact" class="py-24 relative overflow-hidden">
+  <section id="contact" class="py-10 sm:py-12 relative overflow-hidden">
     <!-- Ambient glow -->
     <div class="glow-blob-blue w-96 h-96 -bottom-20 -left-20 opacity-40"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 light:bg-blue-50 border border-blue-500/20 text-blue-400 light:text-blue-600 text-xs font-bold tracking-widest uppercase mb-3">
           <Send class="w-3.5 h-3.5" />
           <span>Get in Touch</span>
@@ -306,10 +306,10 @@ import {
 
 const portfolioStore = usePortfolioStore()
 
-const emailAddress = computed(() => portfolioStore.settings.contact_email || 'eyobnigata18@gmail.com')
-const phoneNumber = computed(() => portfolioStore.settings.contact_phone || '')
+const emailAddress = computed(() => portfolioStore.settings.contact_email || 'eyobnigatu18@gmail.com')
+const phoneNumber = computed(() => portfolioStore.settings.contact_phone || '+251983610499')
 const location = computed(() => portfolioStore.settings.contact_location || 'Ethiopia')
-const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobnigata18'))
+const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobwende18'))
 const linkedinUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_linkedin || 'https://linkedin.com/in/eyob-w'))
 const gmailComposeUrl = computed(() => getGmailComposeUrl({ to: emailAddress.value, subject: 'Collaboration Inquiry — Eyob.dev' }))
 

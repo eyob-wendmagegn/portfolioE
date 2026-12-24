@@ -1,9 +1,9 @@
 <template>
-  <section id="work" class="py-24 relative">
+  <section id="work" class="py-10 sm:py-12 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="text-center max-w-3xl mx-auto mb-8">
        
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white light:text-slate-900 mb-4">
           All Projects & Work
@@ -14,7 +14,7 @@
       </div>
 
       <!-- Filters & Search Bar Container -->
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-7">
         <!-- Category Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
           <button 

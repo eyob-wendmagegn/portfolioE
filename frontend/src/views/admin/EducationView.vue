@@ -155,11 +155,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { Plus, Edit3, Trash2, X } from 'lucide-vue-next'
 
-const educationList = ref([])
+const adminStore = useAdminStore()
+const educationList = computed(() => adminStore.education)
 const feedback = ref('')
 const showModal = ref(false)
 const isEditing = ref(false)
@@ -176,8 +178,7 @@ const form = ref({
 
 async function loadEducation() {
   try {
-    const res = await api.get('/admin/education')
-    educationList.value = res.data.data || []
+    await adminStore.fetchEducation()
   } catch (e) {
     console.error('Failed loading education', e)
   }
@@ -221,6 +222,7 @@ async function saveEdu() {
       feedback.value = 'Education entry added.'
     }
     showModal.value = false
+    adminStore.invalidatePublicCache()
     await loadEducation()
   } catch (e) {
     alert('Failed saving education.')
@@ -232,6 +234,7 @@ async function deleteEdu(edu) {
     try {
       await api.delete(`/admin/education/${edu.id}`)
       feedback.value = 'Education entry deleted.'
+      adminStore.invalidatePublicCache()
       await loadEducation()
     } catch (e) {
       alert('Failed deleting education entry.')

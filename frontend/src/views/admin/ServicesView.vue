@@ -158,11 +158,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { Plus, Edit3, Trash2, X } from 'lucide-vue-next'
 
-const services = ref([])
+const adminStore = useAdminStore()
+const services = computed(() => adminStore.services)
 const feedback = ref('')
 const showModal = ref(false)
 const isEditing = ref(false)
@@ -178,8 +180,7 @@ const form = ref({
 
 async function loadServices() {
   try {
-    const res = await api.get('/admin/services')
-    services.value = res.data.data || []
+    await adminStore.fetchServices()
   } catch (e) {
     console.error('Failed loading services', e)
   }
@@ -221,6 +222,7 @@ async function saveService() {
       feedback.value = 'Service created successfully.'
     }
     showModal.value = false
+    adminStore.invalidatePublicCache()
     await loadServices()
   } catch (e) {
     alert('Failed saving service.')
@@ -232,6 +234,7 @@ async function deleteService(srv) {
     try {
       await api.delete(`/admin/services/${srv.id}`)
       feedback.value = 'Service deleted successfully.'
+      adminStore.invalidatePublicCache()
       await loadServices()
     } catch (e) {
       alert('Failed deleting service.')

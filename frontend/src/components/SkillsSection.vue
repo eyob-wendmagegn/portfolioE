@@ -1,9 +1,9 @@
 <template>
-  <section id="skills" class="py-24 relative bg-slate-900/30 light:bg-slate-50/50 border-y border-slate-800/80 light:border-slate-200/80">
+  <section id="skills" class="py-10 sm:py-12 relative bg-slate-900/30 light:bg-slate-50/50 border-y border-slate-800/80 light:border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-8">
        
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white light:text-slate-900 mb-4">
           Skills & Technologies
@@ -14,7 +14,7 @@
       </div>
 
       <!-- Categories Container -->
-      <div class="space-y-12">
+      <div class="space-y-8">
         <div 
           v-for="(skillList, categoryName) in portfolioStore.skillsByCategory" 
           :key="categoryName"

@@ -103,7 +103,13 @@
     </aside>
 
     <!-- Main Content Column -->
-    <div class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
+    <div class="flex-1 flex flex-col h-full min-w-0 overflow-hidden relative">
+      <!-- Slim non-blocking sync indicator bar -->
+      <div
+        v-if="adminStore.isSyncing"
+        class="absolute top-0 left-0 right-0 h-0.5 z-50 bg-gradient-to-r from-blue-500 via-indigo-500 to-fuchsia-500 animate-pulse"
+        aria-hidden="true"
+      ></div>
       
       <!-- Top Fixed Header -->
       <header class="h-16 shrink-0 px-4 sm:px-8 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md flex items-center justify-between z-30">
@@ -137,9 +143,13 @@
         </div>
       </header>
 
-      <!-- Scrollable Main Content Area -->
+      <!-- Scrollable Main Content Area (keep-alive for instant sidebar switching) -->
       <main class="flex-1 p-4 sm:p-8 overflow-y-auto">
-        <router-view />
+        <router-view v-slot="{ Component }">
+          <keep-alive>
+            <component :is="Component" />
+          </keep-alive>
+        </router-view>
       </main>
 
     </div>
@@ -147,10 +157,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import api from '@/services/api'
+import { useAdminStore } from '@/stores/admin'
 import { 
   LayoutDashboard, FolderGit2, BookOpen, Cpu, Briefcase, 
   GraduationCap, Mail, FileEdit, Settings, User, LogOut, 
@@ -159,9 +169,10 @@ import {
 
 const router = useRouter()
 const authStore = useAuthStore()
+const adminStore = useAdminStore()
 
 const sidebarOpen = ref(false)
-const unreadCount = ref(0)
+const unreadCount = computed(() => adminStore.unreadMessages)
 
 const navLinks = [
   { name: 'admin-dashboard', to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -178,14 +189,14 @@ const navLinks = [
 
 async function fetchStats() {
   try {
-    const res = await api.get('/admin/dashboard/stats')
-    unreadCount.value = res.data.stats?.unread_messages || 0
+    await adminStore.fetchDashboard()
   } catch (e) {
     //
   }
 }
 
 async function handleLogout() {
+  adminStore.clearCache()
   await authStore.logout()
   router.push('/admin/login')
 }

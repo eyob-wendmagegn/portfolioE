@@ -1,5 +1,5 @@
 <template>
-  <section id="home" class="relative pt-24 pb-12 md:pt-24 md:pb-16 overflow-hidden">
+  <section id="home" class="relative pt-22 pb-8 md:pt-24 md:pb-10 overflow-hidden">
     <!-- Ambient Gradient Glows -->
     <div class="glow-blob-blue w-96 h-96 -top-20 -left-20 opacity-70"></div>
     <div class="glow-blob-purple w-96 h-96 top-1/3 -right-20 opacity-60"></div>

@@ -79,7 +79,8 @@
           <tbody class="divide-y divide-slate-800/60 light:divide-slate-200/60">
             <tr v-if="filteredProjects.length === 0">
               <td colspan="6" class="py-12 text-center text-slate-500">
-                No projects found. Click "Add New Project" above to create one.
+                <span v-if="!adminStore.loaded.projects && adminStore.isSyncing">Loading projects...</span>
+                <span v-else>No projects found. Click "Add New Project" above to create one.</span>
               </td>
             </tr>
             <tr 
@@ -536,14 +537,16 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { 
   Plus, Search, FolderGit2, Star, Image, Edit3, Trash2, X, Loader2, Smartphone 
 } from 'lucide-vue-next'
 
-const projects = ref([])
-const categories = ref([])
-const technologies = ref([])
+const adminStore = useAdminStore()
+const projects = computed(() => adminStore.projects)
+const categories = computed(() => adminStore.categories)
+const technologies = computed(() => adminStore.technologies)
 
 const filterStatus = ref('all')
 const filterCategory = ref('all')
@@ -595,14 +598,7 @@ const filteredProjects = computed(() => {
 
 async function loadData() {
   try {
-    const [pRes, cRes, tRes] = await Promise.all([
-      api.get('/admin/projects'),
-      api.get('/admin/categories'),
-      api.get('/admin/technologies'),
-    ])
-    projects.value = pRes.data.data || []
-    categories.value = cRes.data.data || []
-    technologies.value = tRes.data.data || []
+    await adminStore.fetchProjectsBundle()
   } catch (err) {
     console.error('Failed loading projects', err)
   }
@@ -697,7 +693,9 @@ async function saveProject() {
     }
 
     showEditModal.value = false
+    adminStore.invalidatePublicCache()
     await loadData()
+    adminStore.fetchDashboard().catch(() => {})
   } catch (err) {
     const errors = err.response?.data?.errors
     if (errors && typeof errors === 'object') {
@@ -719,6 +717,8 @@ async function toggleFeatured(project) {
       status: project.status,
     })
     project.featured = !project.featured
+    adminStore.persist()
+    adminStore.invalidatePublicCache()
     feedbackMessage.value = `Updated featured status for "${project.title}".`
   } catch (e) {
     //
@@ -734,6 +734,8 @@ async function toggleStatus(project) {
       featured: project.featured,
     })
     project.status = newStatus
+    adminStore.persist()
+    adminStore.invalidatePublicCache()
     feedbackMessage.value = `Project marked as ${newStatus}.`
   } catch (e) {
     //
@@ -745,7 +747,9 @@ async function confirmDelete(project) {
     try {
       await api.delete(`/admin/projects/${project.id}`)
       feedbackMessage.value = 'Project deleted successfully.'
+      adminStore.invalidatePublicCache()
       await loadData()
+      adminStore.fetchDashboard().catch(() => {})
     } catch (e) {
       alert('Failed deleting project.')
     }

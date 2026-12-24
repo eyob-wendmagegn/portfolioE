@@ -1,9 +1,9 @@
 <template>
-  <section id="about" class="py-24 relative overflow-hidden">
+  <section id="about" class="py-10 sm:py-12 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="text-center max-w-3xl mx-auto mb-8">
         
         <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white light:text-slate-900 mb-4">
           About Me

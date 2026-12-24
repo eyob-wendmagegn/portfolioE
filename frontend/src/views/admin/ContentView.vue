@@ -249,11 +249,13 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { Sparkles, User, Share2, Globe, Save, Loader2, X } from 'lucide-vue-next'
 
-const settings = ref({})
-const heroRolesText = ref('')
+const adminStore = useAdminStore()
+const settings = ref({ ...adminStore.settings })
+const heroRolesText = ref(Array.isArray(adminStore.settings.hero_roles) ? adminStore.settings.hero_roles.join('\n') : '')
 const feedback = ref('')
 const saving = ref(false)
 const avatarPreview = ref(null)
@@ -261,8 +263,8 @@ let avatarFile = null
 
 async function loadSettings() {
   try {
-    const res = await api.get('/admin/settings')
-    settings.value = res.data.data || {}
+    const data = await adminStore.fetchSettings()
+    settings.value = { ...data }
     const roles = settings.value.hero_roles || []
     heroRolesText.value = Array.isArray(roles) ? roles.join('\n') : ''
   } catch (e) {
@@ -285,6 +287,9 @@ async function removeAvatar() {
       avatarFile = null
       settings.value.hero_avatar = null
       settings.value.hero_avatar_url = null
+      adminStore.settings = { ...adminStore.settings, hero_avatar: null, hero_avatar_url: null }
+      adminStore.persist()
+      adminStore.invalidatePublicCache()
       feedback.value = 'Reverted avatar to placeholder.'
     } catch (e) {
       alert('Failed removing avatar.')
@@ -319,7 +324,10 @@ async function saveAllSettings() {
     }
 
     const res = await api.post('/admin/settings', payload)
-    settings.value = res.data.data
+    settings.value = { ...res.data.data }
+    adminStore.settings = { ...res.data.data }
+    adminStore.persist()
+    adminStore.invalidatePublicCache()
     feedback.value = 'All portfolio content and settings updated successfully.'
   } catch (e) {
     alert('Failed updating content.')

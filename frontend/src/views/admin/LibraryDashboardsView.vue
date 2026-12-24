@@ -153,10 +153,12 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { Eye, UploadCloud, Trash2, X, Loader2 } from 'lucide-vue-next'
 
-const dashboards = ref([])
+const adminStore = useAdminStore()
+const dashboards = ref(adminStore.libraryDashboards.map(d => ({ ...d })))
 const feedback = ref('')
 const savingId = ref(null)
 const filesMap = {}
@@ -173,8 +175,8 @@ function badgeColorClass(role) {
 
 async function loadDashboards() {
   try {
-    const res = await api.get('/admin/library-dashboards')
-    dashboards.value = res.data.data || []
+    const list = await adminStore.fetchLibraryDashboards()
+    dashboards.value = list.map(d => ({ ...d }))
   } catch (e) {
     console.error('Failed loading dashboards', e)
   }
@@ -203,6 +205,7 @@ async function saveDashboard(dash) {
     const res = await api.post(`/admin/library-dashboards/${dash.id}`, formData)
     feedback.value = res.data.message || 'Saved successfully.'
     delete filesMap[dash.id]
+    adminStore.invalidatePublicCache()
     await loadDashboards()
   } catch (e) {
     alert(e.response?.data?.message || 'Failed updating dashboard screenshot.')
@@ -216,6 +219,7 @@ async function removeScreenshot(dash) {
     try {
       await api.delete(`/admin/library-dashboards/${dash.id}/image`)
       feedback.value = `Reverted "${dash.title}" to placeholder.`
+      adminStore.invalidatePublicCache()
       await loadDashboards()
     } catch (e) {
       alert('Failed removing screenshot.')

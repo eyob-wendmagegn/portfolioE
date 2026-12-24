@@ -206,30 +206,30 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import api from '@/services/api'
+import { useAdminStore } from '@/stores/admin'
 import { 
   Plus, BookOpen, Mail, FolderGit2, ArrowRight 
 } from 'lucide-vue-next'
 
 const authStore = useAuthStore()
+const adminStore = useAdminStore()
 
-const stats = ref({})
-const recentMessages = ref([])
-const recentProjects = ref([])
+const stats = computed(() => adminStore.stats)
+const recentMessages = computed(() => adminStore.recentMessages)
+const recentProjects = computed(() => adminStore.recentProjects)
 const loadError = ref('')
 
 async function loadDashboard() {
   loadError.value = ''
   try {
-    const res = await api.get('/admin/dashboard/stats')
-    stats.value = res.data.stats || {}
-    recentMessages.value = res.data.recent_messages || []
-    recentProjects.value = res.data.recent_projects || []
+    await adminStore.fetchDashboard()
   } catch (err) {
     console.error('Failed loading stats', err)
-    loadError.value = err.response?.data?.message || err.message || 'Server error'
+    if (!adminStore.loaded.dashboard) {
+      loadError.value = err.response?.data?.message || err.message || 'Server error'
+    }
   }
 }
 

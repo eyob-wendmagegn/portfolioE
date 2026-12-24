@@ -224,10 +224,12 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { FileText, Download, Trash2, Sliders, Save, Loader2, X, Bell, Send } from 'lucide-vue-next'
 
-const settings = ref({})
+const adminStore = useAdminStore()
+const settings = ref({ ...adminStore.settings })
 const feedback = ref('')
 const saving = ref(false)
 const cvFile = ref(null)
@@ -260,8 +262,8 @@ async function sendTestNotification() {
 
 async function loadSettings() {
   try {
-    const res = await api.get('/admin/settings')
-    settings.value = res.data.data || {}
+    const data = await adminStore.fetchSettings()
+    settings.value = { ...data }
   } catch (e) {
     console.error('Failed loading settings', e)
   }
@@ -282,6 +284,9 @@ async function uploadCv() {
     const res = await api.post('/admin/settings/cv', fd)
     settings.value.cv_file_path = res.data.cv_file_path
     settings.value.cv_file_url = res.data.cv_file_url
+    adminStore.settings = { ...adminStore.settings, cv_file_path: res.data.cv_file_path, cv_file_url: res.data.cv_file_url }
+    adminStore.persist()
+    adminStore.invalidatePublicCache()
     cvFile.value = null
     feedback.value = 'CV document uploaded successfully.'
   } catch (e) {
@@ -297,6 +302,9 @@ async function removeCv() {
       await api.delete('/admin/settings/cv')
       settings.value.cv_file_path = null
       settings.value.cv_file_url = null
+      adminStore.settings = { ...adminStore.settings, cv_file_path: null, cv_file_url: null }
+      adminStore.persist()
+      adminStore.invalidatePublicCache()
       feedback.value = 'CV document removed.'
     } catch (e) {
       alert('Failed removing CV.')
@@ -308,7 +316,10 @@ async function saveSettings() {
   saving.value = true
   try {
     const res = await api.post('/admin/settings', { settings: settings.value })
-    settings.value = res.data.data
+    settings.value = { ...res.data.data }
+    adminStore.settings = { ...res.data.data }
+    adminStore.persist()
+    adminStore.invalidatePublicCache()
     feedback.value = 'Settings saved successfully.'
   } catch (e) {
     alert('Failed saving settings.')

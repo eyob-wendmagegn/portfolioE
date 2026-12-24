@@ -274,12 +274,14 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { getGmailComposeUrl } from '@/utils/url'
 import { Search, Mail, MailCheck, Trash2, X, Send, Copy, Check, ExternalLink, Loader2 } from 'lucide-vue-next'
 
-const messages = ref([])
-const unreadCount = ref(0)
+const adminStore = useAdminStore()
+const messages = ref([...adminStore.messages])
+const unreadCount = ref(adminStore.unreadMessages)
 const feedback = ref('')
 const filterUnread = ref(false)
 const searchQuery = ref('')
@@ -343,13 +345,12 @@ async function copyEmailAddress(email) {
 
 async function loadMessages() {
   try {
-    let url = '/admin/messages?'
-    if (filterUnread.value) url += 'unread=1&'
-    if (searchQuery.value.trim()) url += `search=${encodeURIComponent(searchQuery.value)}&`
-
-    const res = await api.get(url)
-    messages.value = res.data.data || []
-    unreadCount.value = res.data.unread_count || 0
+    const data = await adminStore.fetchMessages({
+      unread: filterUnread.value,
+      search: searchQuery.value,
+    })
+    messages.value = data.data || []
+    unreadCount.value = data.unread_count || 0
   } catch (e) {
     console.error('Failed loading messages', e)
   }
@@ -381,6 +382,8 @@ async function openMessageDetail(msg) {
       await api.get(`/admin/messages/${msg.id}`)
       msg.is_read = true
       unreadCount.value = Math.max(0, unreadCount.value - 1)
+      adminStore.unreadMessages = unreadCount.value
+      adminStore.persist()
     } catch (e) {
       //
     }

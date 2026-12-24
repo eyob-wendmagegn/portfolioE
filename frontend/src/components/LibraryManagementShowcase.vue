@@ -1,5 +1,5 @@
 <template>
-  <section id="lms-showcase" class="py-20 relative overflow-hidden bg-slate-950/70">
+  <section id="lms-showcase" class="py-10 sm:py-12 relative overflow-hidden bg-slate-950/70">
     <!-- Ambient backlights -->
     <div class="glow-blob-blue w-96 h-96 top-1/4 -left-32 opacity-30"></div>
     <div class="glow-blob-purple w-96 h-96 bottom-1/4 -right-32 opacity-30"></div>
@@ -7,7 +7,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="text-center max-w-3xl mx-auto mb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-widest uppercase mb-3">
           <span>Flagship Project</span>
         </div>
@@ -20,7 +20,7 @@
       </div>
 
       <!-- 1-ROW COMPACT GRID ON DESKTOP (4 Columns) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
         <div 
           v-for="card in orderedCards" 
           :key="card.role"

@@ -177,10 +177,12 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useAdminStore } from '@/stores/admin'
 import api from '@/services/api'
 import { Plus, Edit3, Trash2, X } from 'lucide-vue-next'
 
-const skills = ref([])
+const adminStore = useAdminStore()
+const skills = computed(() => adminStore.skills)
 const feedback = ref('')
 const showModal = ref(false)
 const isEditing = ref(false)
@@ -207,8 +209,7 @@ const groupedSkills = computed(() => {
 
 async function loadSkills() {
   try {
-    const res = await api.get('/admin/skills')
-    skills.value = res.data.data || []
+    await adminStore.fetchSkills()
   } catch (e) {
     console.error('Failed loading skills', e)
   }
@@ -251,6 +252,7 @@ async function saveSkill() {
       feedback.value = 'Skill created successfully.'
     }
     showModal.value = false
+    adminStore.invalidatePublicCache()
     await loadSkills()
   } catch (err) {
     alert('Failed saving skill.')
@@ -264,6 +266,7 @@ async function deleteSkill(skill) {
     try {
       await api.delete(`/admin/skills/${skill.id}`)
       feedback.value = 'Skill deleted successfully.'
+      adminStore.invalidatePublicCache()
       await loadSkills()
     } catch (e) {
       alert('Failed deleting skill.')

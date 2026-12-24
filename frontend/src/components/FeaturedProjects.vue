@@ -1,9 +1,9 @@
 <template>
-  <section id="featured" class="py-20 relative">
+  <section id="featured" class="py-10 sm:py-12 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Title Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
          
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-slate-900">

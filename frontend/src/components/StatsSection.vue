@@ -1,9 +1,9 @@
 <template>
-  <section class="py-12 border-y border-slate-800/80 light:border-slate-200/80 bg-slate-900/40 light:bg-slate-50/70">
+  <section class="py-8 border-y border-slate-800/80 light:border-slate-200/80 bg-slate-900/40 light:bg-slate-50/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Professional Pillars Row -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
         <div 
           v-for="pillar in pillars" 
           :key="pillar.title"
