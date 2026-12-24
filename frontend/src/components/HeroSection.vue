@@ -24,7 +24,7 @@
               {{ portfolioStore.settings.hero_greeting || "Hello, I'm" }}
             </p>
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white light:text-slate-900 leading-[1.1]">
-              {{ portfolioStore.settings.hero_name || 'Eyob Wendmamagegn' }}
+              {{ portfolioStore.settings.hero_name || 'Eyob Wendmagegn' }}
             </h1>
           </div>
 
