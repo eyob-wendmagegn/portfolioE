@@ -120,7 +120,7 @@
       <!-- Bottom Bar -->
       <div class="pt-8 border-t border-slate-800/60 light:border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <p>
-          &copy; {{ currentYear }} Eyob Wendmamagegn. All rights reserved.
+          &copy; {{ currentYear }} Eyob Wendmagegn. All rights reserved.
         </p>
         <p class="flex items-center gap-1 text-[11px] text-slate-500">
           Crafted with 
@@ -160,7 +160,7 @@
           <button @click="showTerms = false" class="text-slate-400 hover:text-white"><X class="w-5 h-5" /></button>
         </div>
         <p class="text-xs text-slate-300 light:text-slate-600 leading-relaxed">
-          The project code and materials displayed on this portfolio are authored by Eyob Wendmamagegn for demonstration, portfolio review, and engineering collaboration purposes.
+          The project code and materials displayed on this portfolio are authored by Eyob Wendmagegn for demonstration, portfolio review, and engineering collaboration purposes.
         </p>
       </div>
     </div>
@@ -179,8 +179,8 @@ const currentYear = new Date().getFullYear()
 const showPrivacy = ref(false)
 const showTerms = ref(false)
 
-const emailAddress = computed(() => portfolioStore.settings.contact_email || 'eyobnigata18@gmail.com')
-const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobnigata18'))
+const emailAddress = computed(() => portfolioStore.settings.contact_email || 'eyobnigatu18@gmail.com')
+const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobwende18'))
 const linkedinUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_linkedin || 'https://linkedin.com/in/eyob-w'))
 const gmailUrl = computed(() => getGmailComposeUrl({ to: emailAddress.value, subject: 'Collaboration Inquiry — Eyob.dev' }))
 
