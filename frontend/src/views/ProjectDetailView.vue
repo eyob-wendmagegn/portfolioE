@@ -132,17 +132,6 @@
             <Download class="w-4 h-4" />
             <span>Download App / APK</span>
           </a>
-
-          <a 
-            v-if="project.github_url" 
-            :href="formatExternalUrl(project.github_url)" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold glass-panel text-slate-200 light:text-slate-800 border border-slate-800 light:border-slate-300 hover:border-blue-500/50 transition-all"
-          >
-            <Github class="w-4 h-4" />
-            <span>View Source on GitHub</span>
-          </a>
         </div>
       </div>
 
@@ -166,7 +155,7 @@ import api from '@/services/api'
 import { formatExternalUrl } from '@/utils/url'
 import Navbar from '@/components/Navbar.vue'
 import Footer from '@/components/Footer.vue'
-import { ArrowLeft, ExternalLink, Github, Smartphone, Download } from 'lucide-vue-next'
+import { ArrowLeft, ExternalLink, Smartphone, Download } from 'lucide-vue-next'
 
 const route = useRoute()
 const project = ref(null)

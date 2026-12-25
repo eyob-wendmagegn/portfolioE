@@ -111,7 +111,7 @@
 
         <!-- Action Links -->
         <div
-          v-if="project.live_url || project.play_store_url || project.app_store_url || project.download_url || project.github_url"
+          v-if="project.live_url || project.play_store_url || project.app_store_url || project.download_url"
           class="pt-4 border-t border-slate-800 light:border-slate-200 flex flex-wrap gap-3"
         >
           <a 
@@ -157,17 +157,6 @@
             <Download class="w-4 h-4" />
             <span>Download App / APK</span>
           </a>
-
-          <a 
-            v-if="project.github_url" 
-            :href="formatExternalUrl(project.github_url)" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 light:bg-slate-100 hover:bg-slate-700 text-slate-200 light:text-slate-800 border border-slate-700 light:border-slate-300 transition-all"
-          >
-            <Github class="w-4 h-4" />
-            <span>View Source Code on GitHub</span>
-          </a>
         </div>
       </div>
     </div>
@@ -176,7 +165,7 @@
 
 <script setup>
 import { formatExternalUrl } from '@/utils/url'
-import { X, ExternalLink, Github, Smartphone, Download } from 'lucide-vue-next'
+import { X, ExternalLink, Smartphone, Download } from 'lucide-vue-next'
 
 defineProps({
   project: {
