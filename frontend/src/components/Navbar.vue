@@ -153,7 +153,6 @@ const activeSection = ref('home')
 const navItems = [
   { name: 'Home', href: '#home', id: 'home' },
   { name: 'Featured', href: '#featured', id: 'featured' },
-  { name: 'Work', href: '#work', id: 'work' },
   { name: 'Skills', href: '#skills', id: 'skills' },
   { name: 'About', href: '#about', id: 'about' },
   { name: 'Contact', href: '#contact', id: 'contact' },

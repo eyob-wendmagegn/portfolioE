@@ -3,24 +3,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Title Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-         
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-slate-900">
-            Featured Projects
-          </h2>
-          <p class="text-sm sm:text-base text-slate-400 light:text-slate-600 mt-2 max-w-xl">
-            Selected full-stack and backend systems demonstrating robust software architecture and interactive user interfaces.
-          </p>
-        </div>
-
-        <a 
-          href="#work" 
-          class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400 light:text-blue-600 hover:underline group"
-        >
-          <span>View All Projects</span>
-          <ChevronRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </a>
+      <div class="mb-8">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white light:text-slate-900">
+          Featured Projects
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 light:text-slate-600 mt-2 max-w-2xl">
+          Selected web and mobile applications demonstrating clean architecture and modern user interfaces.
+        </p>
       </div>
 
       <!-- Featured Cards Grid -->
@@ -183,7 +172,7 @@ import { computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
 import { formatExternalUrl } from '@/utils/url'
 import { 
-  Star, ChevronRight, Terminal, ExternalLink, ArrowRight, Smartphone, Download 
+  Star, Terminal, ExternalLink, ArrowRight, Smartphone, Download 
 } from 'lucide-vue-next'
 
 defineEmits(['select-project'])

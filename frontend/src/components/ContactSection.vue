@@ -184,7 +184,7 @@
                     id="contact-name"
                     v-model="form.name" 
                     type="text" 
-                    placeholder="e.g. Abebe Bikila"
+                    placeholder="Enter your name"
                     required
                     :class="[
                       'w-full px-4 py-3 rounded-xl text-sm bg-slate-900/90 light:bg-slate-100 border text-white light:text-slate-900 placeholder:text-slate-500 transition-colors focus:outline-none',
@@ -203,7 +203,7 @@
                     id="contact-email"
                     v-model="form.email" 
                     type="email" 
-                    placeholder="name@example.com"
+                    placeholder="Enter your email"
                     required
                     :class="[
                       'w-full px-4 py-3 rounded-xl text-sm bg-slate-900/90 light:bg-slate-100 border text-white light:text-slate-900 placeholder:text-slate-500 transition-colors focus:outline-none',
@@ -224,7 +224,7 @@
                     id="contact-subject"
                     v-model="form.subject" 
                     type="text" 
-                    placeholder="e.g. Web Application Consultation"
+                    placeholder="Enter subject"
                     required
                     :class="[
                       'w-full px-4 py-3 rounded-xl text-sm bg-slate-900/90 light:bg-slate-100 border text-white light:text-slate-900 placeholder:text-slate-500 transition-colors focus:outline-none',
@@ -245,10 +245,11 @@
                     class="w-full px-4 py-3 rounded-xl text-sm bg-slate-900/90 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:border-blue-500 focus:outline-none transition-colors"
                   >
                     <option value="">Select a category</option>
-                    <option value="Laravel Backend / REST API">Laravel Backend / REST API</option>
-                    <option value="Vue.js Frontend Development">Vue.js Frontend Development</option>
+                    <option value="Laravel Web Application">Laravel Web Application</option>
+                    <option value="Flutter Mobile Application">Flutter Mobile Application</option>
+                    <option value="Graphic Design & UI">Graphic Design & UI</option>
                     <option value="Full-Stack Application">Full-Stack Application</option>
-                    <option value="Database Architecture">Database Architecture</option>
+                    <option value="REST API / Backend">REST API / Backend</option>
                     <option value="Bug Fixing & Improvements">Bug Fixing & Improvements</option>
                     <option value="Other Inquiries">Other Inquiries</option>
                   </select>
@@ -264,7 +265,7 @@
                   id="contact-message"
                   v-model="form.message" 
                   rows="5"
-                  placeholder="Describe your project, timeline, and goals..."
+                  placeholder="Enter your message"
                   required
                   :class="[
                     'w-full px-4 py-3 rounded-xl text-sm bg-slate-900/90 light:bg-slate-100 border text-white light:text-slate-900 placeholder:text-slate-500 transition-colors focus:outline-none resize-none',

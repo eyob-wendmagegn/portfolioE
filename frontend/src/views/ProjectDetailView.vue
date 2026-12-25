@@ -6,11 +6,11 @@
     <main class="relative z-10 pt-32 pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Back Button -->
       <router-link 
-        to="/#work" 
+        to="/#featured" 
         class="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 light:text-blue-600 hover:underline mb-8"
       >
         <ArrowLeft class="w-4 h-4" />
-        <span>Back to All Projects</span>
+        <span>Back to Projects</span>
       </router-link>
 
       <div v-if="loading" class="py-24 text-center">
@@ -149,7 +149,7 @@
       <div v-else class="text-center py-20 rounded-3xl glass-panel">
         <h3 class="text-lg font-bold text-white light:text-slate-900">Project Not Found</h3>
         <p class="text-xs text-slate-400 mt-2">The requested project could not be located.</p>
-        <router-link to="/#work" class="mt-4 inline-block px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white">
+        <router-link to="/#featured" class="mt-4 inline-block px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white">
           Back to Portfolio
         </router-link>
       </div>

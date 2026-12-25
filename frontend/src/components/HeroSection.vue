@@ -44,8 +44,8 @@
           <!-- Action Buttons & Socials -->
           <div class="pt-4 flex flex-wrap items-center gap-4">
             <a 
-              href="#work" 
-              @click.prevent="scrollToSection('work')"
+              href="#featured" 
+              @click.prevent="scrollToSection('featured')"
               class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all text-sm cursor-pointer"
             >
               <span>Explore My Work</span>
@@ -125,7 +125,7 @@
                 <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-700 flex items-center justify-center text-white mb-3 shadow-xl border-2 border-white/20">
                   <Terminal class="w-12 h-12 text-blue-200" />
                 </div>
-                <h3 class="text-lg font-bold text-white mb-1">Eyob Wendmamagegn</h3>
+                <h3 class="text-lg font-bold text-white mb-1">Eyob Wendmagegn</h3>
                 <p class="text-xs text-blue-400 font-mono tracking-wider uppercase">Full-Stack Engineer</p>
                 <span class="mt-3 px-3 py-1 rounded-full text-[10px] font-medium bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   Laravel & Vue.js Specialist

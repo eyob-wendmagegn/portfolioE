@@ -66,7 +66,6 @@
           <ul class="space-y-2 text-xs">
             <li><a href="#home" @click.prevent="scrollToSection('home')" class="hover:text-blue-400 transition-colors">Home</a></li>
             <li><a href="#featured" @click.prevent="scrollToSection('featured')" class="hover:text-blue-400 transition-colors">Featured Projects</a></li>
-            <li><a href="#work" @click.prevent="scrollToSection('work')" class="hover:text-blue-400 transition-colors">All Work</a></li>
             <li><a href="#skills" @click.prevent="scrollToSection('skills')" class="hover:text-blue-400 transition-colors">Skills & Stack</a></li>
             <li><a href="#about" @click.prevent="scrollToSection('about')" class="hover:text-blue-400 transition-colors">About Eyob</a></li>
             <li><a href="#contact" @click.prevent="scrollToSection('contact')" class="hover:text-blue-400 transition-colors">Contact</a></li>

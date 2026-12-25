@@ -47,11 +47,6 @@
         <FeaturedProjects @select-project="openProjectModal" />
       </div>
 
-      <!-- Full Work / Projects Section with Category Filters & Search -->
-      <div class="reveal-on-scroll">
-        <WorkProjectsSection @select-project="openProjectModal" />
-      </div>
-
       <!-- Skills & Technologies -->
       <div class="reveal-on-scroll">
         <SkillsSection />
@@ -87,7 +82,6 @@ import Navbar from '@/components/Navbar.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import StatsSection from '@/components/StatsSection.vue'
 import FeaturedProjects from '@/components/FeaturedProjects.vue'
-import WorkProjectsSection from '@/components/WorkProjectsSection.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
