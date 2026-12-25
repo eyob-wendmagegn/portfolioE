@@ -22,7 +22,7 @@ const routes = [
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: 'Eyob.dev — Full-Stack Developer Portfolio' },
+    meta: { title: 'Eyob.dev' },
   },
   {
     path: '/projects/:slug',
