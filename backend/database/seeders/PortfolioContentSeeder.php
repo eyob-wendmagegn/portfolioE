@@ -38,9 +38,9 @@ class PortfolioContentSeeder extends Seeder
         // 2. Technologies
         $technologies = [
             'Laravel', 'Vue.js 3', 'PHP', 'JavaScript', 'Tailwind CSS',
-            'PostgreSQL', 'MySQL', 'Node.js', 'Next.js', 'Vite',
-            'Axios', 'Git & GitHub', 'REST API', 'Sanctum', 'TypeScript',
-            'Flutter', 'Dart', 'React Native', 'Expo', 'Kotlin', 'Firebase', 'Android', 'iOS'
+            'PostgreSQL', 'Neon Database', 'MySQL', 'Node.js', 'Next.js',
+            'Vite', 'Git & GitHub', 'REST API',
+            'Flutter', 'Dart', 'Android'
         ];
 
         $techMap = [];
@@ -129,7 +129,6 @@ class PortfolioContentSeeder extends Seeder
             $techMap['Laravel']->id,
             $techMap['PHP']->id,
             $techMap['REST API']->id,
-            $techMap['Sanctum']->id,
             $techMap['PostgreSQL']->id,
         ]);
 
@@ -156,7 +155,6 @@ class PortfolioContentSeeder extends Seeder
             $techMap['JavaScript']->id,
             $techMap['Tailwind CSS']->id,
             $techMap['Vite']->id,
-            $techMap['Axios']->id,
         ]);
 
         // 4. Library Dashboard Images (4 Roles)
