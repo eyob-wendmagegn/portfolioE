@@ -19,9 +19,11 @@
         <!-- Brand Header -->
         <div class="p-6 border-b border-slate-800 flex items-center justify-between">
           <router-link to="/admin/dashboard" class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-blue-500/20">
-              CMS
-            </div>
+            <img
+              src="/logo-mark.png"
+              alt="Eyob.dev logo"
+              class="w-9 h-9 rounded-xl object-cover shadow-md shadow-cyan-500/15"
+            />
             <div>
               <span class="font-extrabold text-sm tracking-tight text-white block leading-tight">
                 Eyob.dev

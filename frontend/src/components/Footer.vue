@@ -7,9 +7,11 @@
         <!-- Column 1 & 2: Brand & Developer Introduction -->
         <div class="lg:col-span-2 space-y-4">
           <a href="#home" class="flex items-center gap-2 group text-xl font-bold tracking-tight text-white light:text-slate-900">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs">
-              EW
-            </div>
+            <img
+              src="/logo-mark.png"
+              alt="Eyob.dev logo"
+              class="w-9 h-9 rounded-xl object-cover group-hover:scale-105 transition-transform"
+            />
             <span class="font-extrabold tracking-tighter">
               Eyob<span class="text-blue-500">.dev</span>
             </span>

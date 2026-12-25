@@ -15,9 +15,11 @@
           @click.prevent="scrollToSection('home')"
           class="flex items-center gap-2 group text-xl font-bold tracking-tight text-white cursor-pointer"
         >
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-            <span class="font-black text-sm">EW</span>
-          </div>
+          <img
+            src="/logo-mark.png"
+            alt="Eyob.dev logo"
+            class="w-10 h-10 rounded-xl object-cover shadow-md shadow-cyan-500/15 group-hover:scale-105 transition-transform"
+          />
           <span class="font-extrabold tracking-tighter text-lg">
             Eyob<span class="text-blue-500">.dev</span>
           </span>
