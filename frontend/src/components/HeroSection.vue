@@ -116,7 +116,8 @@
                 alt="Eyob Wendmamagegn — Full-Stack Web & Mobile Developer" 
                 loading="eager"
                 fetchpriority="high"
-                decoding="async"
+                decoding="sync"
+                @error="handleAvatarError"
                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
               />
 
@@ -144,7 +145,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, watch, onMounted, onUnmounted, computed } from 'vue'
 import { usePortfolioStore } from '@/stores/portfolio'
 import { API_BASE_URL } from '@/services/api'
 import { formatExternalUrl } from '@/utils/url'
@@ -155,7 +156,56 @@ import {
 
 const portfolioStore = usePortfolioStore()
 
-const profileAvatarUrl = computed(() => portfolioStore.settings.hero_avatar_url)
+const DEFAULT_AVATAR_URL = '/profile-avatar.jpg'
+const BUNDLED_AVATAR_MEDIA_PATH = '/api/v1/media/1'
+
+const remoteAvatarPath = computed(() => portfolioStore.settings.hero_avatar)
+const remoteAvatarUrl = computed(() => portfolioStore.settings.hero_avatar_url)
+const loadedRemoteAvatarUrl = ref('')
+
+// Preload any newly uploaded remote avatar in the background so it swaps cleanly without flicker
+watch(
+  [remoteAvatarUrl, remoteAvatarPath],
+  ([url, path]) => {
+    if (!url || path === BUNDLED_AVATAR_MEDIA_PATH || loadedRemoteAvatarUrl.value === url) {
+      return
+    }
+    const preloader = new Image()
+    preloader.onload = () => {
+      loadedRemoteAvatarUrl.value = url
+    }
+    preloader.src = url
+  },
+  { immediate: true }
+)
+
+const profileAvatarUrl = computed(() => {
+  // Show bundled avatar immediately before API/cache hydrates
+  if (!portfolioStore.isHydrated) {
+    return DEFAULT_AVATAR_URL
+  }
+
+  // Respect explicit admin removal when hydrated and no avatar is configured
+  if (!remoteAvatarUrl.value) {
+    return ''
+  }
+
+  // Reuse the identical immutable bundled avatar instead of waiting on Render/Postgres
+  if (remoteAvatarPath.value === BUNDLED_AVATAR_MEDIA_PATH) {
+    return DEFAULT_AVATAR_URL
+  }
+
+  // Keep showing the bundled avatar until a newly uploaded remote image finishes loading
+  return loadedRemoteAvatarUrl.value === remoteAvatarUrl.value
+    ? remoteAvatarUrl.value
+    : DEFAULT_AVATAR_URL
+})
+
+function handleAvatarError(e) {
+  if (e?.target && !e.target.src.endsWith(DEFAULT_AVATAR_URL)) {
+    e.target.src = DEFAULT_AVATAR_URL
+  }
+}
 const githubUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_github || 'https://github.com/eyobnigata18'))
 const linkedinUrl = computed(() => formatExternalUrl(portfolioStore.settings.contact_linkedin || 'https://linkedin.com/in/eyob-w'))
 const cvUrl = computed(() => portfolioStore.settings.cv_file_url || `${API_BASE_URL}/cv/download`)
