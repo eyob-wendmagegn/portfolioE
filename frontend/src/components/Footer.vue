@@ -8,7 +8,7 @@
         <div class="lg:col-span-2 space-y-4">
           <a href="#home" class="flex items-center gap-2 group text-xl font-bold tracking-tight text-white light:text-slate-900">
             <img
-              src="/logo-mark.png"
+              src="/updated_logo.png"
               alt="Eyob.dev logo"
               class="w-9 h-9 rounded-xl object-cover group-hover:scale-105 transition-transform"
             />

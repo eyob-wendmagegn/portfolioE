@@ -20,7 +20,7 @@
         <div class="p-6 border-b border-slate-800 flex items-center justify-between">
           <router-link to="/admin/dashboard" class="flex items-center gap-2.5">
             <img
-              src="/logo-mark.png"
+              src="/updated_logo.png"
               alt="Eyob.dev logo"
               class="w-9 h-9 rounded-xl object-cover shadow-md shadow-cyan-500/15"
             />

@@ -16,7 +16,7 @@
           class="flex items-center gap-2 group text-xl font-bold tracking-tight text-white cursor-pointer"
         >
           <img
-            src="/logo-mark.png"
+            src="/updated_logo.png"
             alt="Eyob.dev logo"
             class="w-10 h-10 rounded-xl object-cover shadow-md shadow-cyan-500/15 group-hover:scale-105 transition-transform"
           />
